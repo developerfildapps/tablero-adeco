@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang='es-AR'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='robots' content='noindex, nofollow'>
+<title>Avance del proyecto FinnApp Agro · Adeco</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap'>
+<style>
+/* VOICE: tablero de seguimiento para key users, sobrio y operativo.
+   IDEA: una pantalla del producto FinnApp Agro, con su barra de marca y sus tarjetas.
+   PICTURE: el cronograma por desarrollo, con hitos y receso.
+   COLOUR and TYPE: tokens del sistema de diseño de FinnApp Agro, Figtree.
+   LAYOUT: encabezado, pestañas, indicadores, gráficos y tablas en una columna de hasta 1240 px. */
+:root{color-scheme:light dark;
+  --color-fg:light-dark(#16211B,#E7EEE9);--color-fg-muted:light-dark(#5E6B62,#90A298);
+  --color-bg:light-dark(#F4F6F2,#0F1612);--color-panel:light-dark(#FFFFFF,#17211B);
+  --color-border-line:light-dark(#D9E0D6,#2C3B33);
+  --color-ok:light-dark(#1E7A46,#6FCF97);--color-warn:light-dark(#9A5B00,#E9B45A);--color-bad:light-dark(#B42318,#F08A80);
+  --cds-radius:14px;
+  --cds-chart-muted:light-dark(#BCC7BA,#3E5046);--cds-chart-grid:light-dark(#E3E8E1,#26342D);
+  --cds-chart-axis:light-dark(#BCC7BA,#3E5046);--cds-chart-reference:light-dark(#5E6B62,#90A298);
+  --cds-text-secondary:light-dark(#5E6B62,#90A298);
+  --cds-dur-slow:300ms;--cds-ease-out:cubic-bezier(.2,.8,.2,1);
+  --font-anthropic-sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serie-1:light-dark(#2B6A4D,#6FC39A);--serie-2:light-dark(#4DB2A2,#3E9E90);--serie-3:#BABF3E;
+  --serie-4:light-dark(#7A6FB0,#9D93D1);--serie-5:light-dark(#C8775A,#D9927A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);overflow-x:clip}
+.pagina{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(3vw,16px) 48px}
+</style>
+<style>
+.fa { --fa-ink-2: color-mix(in srgb, var(--color-fg) 72%, var(--color-fg-muted)); --fa-soft: color-mix(in srgb, var(--color-fg) 5%, var(--color-panel)); --fa-soft-2: color-mix(in srgb, var(--color-fg) 9%, var(--color-panel)); --fa-acento: var(--fa-primario, var(--color-fg)); --fa-sombra: 0 1px 2px rgba(22, 33, 27, .06), 0 1px 1px rgba(22, 33, 27, .04);
+  display: grid; gap: 20px; color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+.fa b, .fa strong { font-weight: 700; }
+.fa h1, .fa h2, .fa h3 { font-family: inherit; }
+
+.fa-top { display: grid; gap: 16px; }
+.fa-shell { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border-radius: var(--cds-radius); background: #1F3A2F; color: #E6EFE9; flex-wrap: wrap; }
+.fa-shell-logo { display: block; height: 26px; width: auto; }
+.fa-shell-ctx { margin-left: auto; font-size: 12px; font-weight: 600; color: #A9C0B4; letter-spacing: .02em; }
+.fa-head { display: grid; gap: 4px; }
+.fa-eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--color-fg-muted); margin: 0; }
+.fa-top h1 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; margin: 0; text-wrap: balance; }
+.fa-lead { font-size: 14px; margin: 0; max-width: 78ch; color: var(--fa-ink-2); }
+.fa-lead b { color: var(--color-fg); }
+.fa-sub { font-size: 12px; color: var(--color-fg-muted); margin: 0; max-width: 90ch; }
+.fa-seg { display: flex; gap: 4px; border-bottom: 1px solid var(--color-border-line); overflow-x: auto; }
+.fa-seg button { height: 42px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--fa-ink-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+.fa-seg button:hover { color: var(--color-fg); }
+.fa-seg button[aria-selected='true'] { color: var(--fa-acento); border-bottom-color: var(--fa-acento); }
+.fa-seg button:focus-visible { outline: 2px solid var(--fa-acento); outline-offset: -2px; border-radius: 4px; }
+.fa-vista { display: grid; gap: 16px; min-width: 0; }
+
+.fa-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--fa-sombra); padding: 12px 16px 16px; min-width: 0; }
+.fa-card h2, .fa-analisis h2 { font-size: 16px; font-weight: 700; line-height: 1.3; margin: 0 0 2px; text-wrap: balance; }
+.fa-note { font-size: 12px; color: var(--color-fg-muted); margin: 0 0 12px; max-width: 90ch; }
+.fa-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.fa-kpi { display: flex; flex-direction: column; gap: 6px; padding: 12px; }
+.fa-kpi h3 { font-size: 12px; font-weight: 600; color: var(--fa-ink-2); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fa-kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin: 0; font-variant-numeric: tabular-nums; }
+.fa-kpi-value small { font-size: 14px; font-weight: 600; color: var(--color-fg-muted); margin-left: 3px; letter-spacing: 0; }
+.fa-kpi-sub { font-size: 12px; color: var(--color-fg-muted); margin: 0; }
+.fa-kpi-sub span[data-draw] { color: var(--fa-ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fa-bullet { position: relative; height: 8px; border-radius: 4px; background: var(--fa-soft-2); margin: 4px 0 2px; }
+.fa-bullet-fill { position: absolute; inset-block: 0; left: 0; border-radius: 4px; }
+.fa-bullet-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--color-fg); }
+.fa .is-ok { color: var(--color-ok); }
+.fa .is-warn { color: var(--color-warn); }
+.fa .is-bad { color: var(--color-bad); }
+.fa-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.fa-chart { position: relative; min-height: 250px; }
+.fa-chart--bajo { min-height: 120px; }
+.fa-chart svg { display: block; max-width: 100%; overflow: visible; }
+.fa-chart text, .fa-relato-graf text { font-family: var(--font-anthropic-sans); }
+.fa-svg-label { font-size: 12px; font-weight: 600; fill: var(--color-fg); }
+.fa-svg-muted { font-size: 12px; font-weight: 400; fill: var(--color-fg-muted); }
+.fa-tip { position: absolute; z-index: 5; pointer-events: none; max-width: 280px; background: var(--color-fg); color: var(--color-bg); border-radius: 4px; padding: 6px 8px; font-size: 12px; font-weight: 500; line-height: 1.35; box-shadow: 0 8px 28px rgba(22, 33, 27, .16), 0 2px 6px rgba(22, 33, 27, .08); }
+.fa-tip strong { display: block; font-weight: 700; margin-bottom: 2px; }
+.fa-tip div { opacity: .82; }
+.fa-error { font-size: 12px; font-weight: 600; color: var(--color-bad); margin: 0; }
+.fa-prog + .fa-prog { margin-top: 12px; }
+.fa-prog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+.fa-prog-vals { color: var(--color-fg-muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px; }
+.fa-prog-vals b { color: var(--color-fg); }
+.fa-prog-track { position: relative; height: 8px; border-radius: 4px; background: var(--fa-soft-2); }
+.fa-prog-fill { height: 100%; border-radius: 4px; }
+.fa-prog-mark { position: absolute; top: -4px; width: 2px; height: 16px; margin-left: -1px; background: var(--color-fg); }
+.fa-stack { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: var(--fa-soft-2); }
+.fa-legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 16px; font-size: 13px; }
+.fa-legend li { display: flex; align-items: center; gap: 6px; }
+.fa-legend b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.fa-sw { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.fa-tablewrap { overflow-x: auto; min-height: 48px; margin: 0 -16px -16px; border-top: 1px solid var(--color-border-line); }
+.fa-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fa-table--ancha { min-width: 820px; }
+.fa-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--fa-ink-2); background: var(--fa-soft); padding: 8px 12px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.fa-table th:first-child, .fa-table td:first-child { padding-left: 16px; }
+.fa-table td { padding: 10px 12px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; color: var(--fa-ink-2); }
+.fa-table td:first-child { color: var(--color-fg); font-weight: 500; }
+.fa-table tr:last-child td { border-bottom: 0; }
+.fa-table tbody tr:hover td { background: var(--fa-soft); }
+.fa-nowrap { white-space: nowrap; }
+.fa-muted { color: var(--color-fg-muted); font-weight: 400; }
+.fa-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.fa-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 999px; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--fa-ink-2); background: var(--fa-soft-2); }
+.fa-chip--ok { color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 13%, var(--color-panel)); }
+.fa-chip--warn { color: var(--color-warn); background: color-mix(in srgb, var(--color-warn) 14%, var(--color-panel)); }
+.fa-chip--bad { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 12%, var(--color-panel)); }
+.fa-chip--info { color: var(--fa-acento); background: color-mix(in srgb, var(--fa-acento) 12%, var(--color-panel)); }
+.fa-msg { font-size: 12px; color: var(--color-fg-muted); margin: 12px 0 0; }
+.fa-msg:empty { display: none; }
+.fa-details summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+.fa-details dl { margin: 12px 0 0; font-size: 13px; }
+.fa-details dt { font-weight: 600; margin-top: 8px; }
+.fa-details dd { margin: 2px 0 0; color: var(--color-fg-muted); max-width: 90ch; }
+
+.fa-analisis { display: grid; gap: 16px; }
+.fa-analisis > section { display: grid; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--fa-sombra); padding: 12px 16px 16px; min-width: 0; }
+.fa-analisis > section > .fa-card { border: 0; box-shadow: none; padding: 0; background: none; border-radius: 0; }
+.fa-cifra { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.fa-cifra-num { font-weight: 700; font-size: 34px; letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--color-fg); }
+.fa-cifra p { margin: 0; font-size: 14px; color: var(--fa-ink-2); max-width: 60ch; }
+
+.fa-relato { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: start; container-type: inline-size; }
+.fa-relato-graf { position: sticky; top: 12px; min-height: 360px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--fa-sombra); padding: 12px 16px; }
+.fa-relato-pasos { display: grid; gap: 26vh; padding: 4vh 0 30vh; }
+.fa-paso { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--fa-sombra); padding: 12px 16px 16px; opacity: .55; }
+.fa-paso.is-activo { opacity: 1; box-shadow: inset 3px 0 0 var(--fa-acento), var(--fa-sombra); }
+.fa-paso h3 { margin: 4px 0 6px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.fa-paso p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fa-ink-2); }
+.fa-paso p b { color: var(--color-fg); }
+.fa-paso p + p { margin-top: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fa-paso { transition: opacity var(--cds-dur-slow) var(--cds-ease-out); }
+  .fa-relato-graf .ff, .fa-relato-graf .fr { transition: opacity var(--cds-dur-slow) var(--cds-ease-out); }
+}
+.fa-relato-graf .ff, .fa-relato-graf .fr { opacity: 1; }
+.fa-relato-graf.paso-2 .ff:not(.ff-e1), .fa-relato-graf.paso-3 .ff:not(.ff-par),
+.fa-relato-graf.paso-4 .ff, .fa-relato-graf.paso-5 .ff, .fa-relato-graf.paso-7 .ff { opacity: .3; }
+.fa-relato-graf .fr-receso, .fa-relato-graf .fr-hito, .fa-relato-graf .fr-hoy, .fa-relato-graf .fr-dep, .fa-relato-graf .fr-cierre { opacity: 0; }
+.fa-relato-graf.paso-2 .fr-cierre, .fa-relato-graf.paso-4 .fr-receso, .fa-relato-graf.paso-5 .fr-hito,
+.fa-relato-graf.paso-6 .fr-hoy, .fa-relato-graf.paso-7 .fr-dep, .fa-relato-graf.paso-6 .fr-hito { opacity: 1; }
+@container (max-width: 720px) {
+  .fa-relato { grid-template-columns: minmax(0, 1fr); }
+  .fa-relato-graf { order: -1; top: 0; z-index: 2; min-height: 300px; }
+  .fa-relato-pasos { gap: 32vh; padding: 4vh 0 30vh; }
+}
+
+@media print {
+  .fa-seg { display: none; }
+  .fa-vista + .fa-vista { break-before: page; }
+  .fa-tablewrap { overflow: visible; }
+  .fa-table--ancha { min-width: 0; }
+  .fa-relato { grid-template-columns: minmax(0, 1fr); }
+  .fa-relato-graf { position: static; }
+  .fa-relato-graf .ff, .fa-relato-graf .fr { opacity: 1 !important; }
+  .fa-relato-pasos { gap: 12px; padding: 0; }
+  .fa-paso { opacity: 1; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<main class='pagina'>
+<div class='fa'>
+  <header class='fa-top' id='encabezado'>
+    <div class='fa-shell'>
+      <img class='fa-shell-logo' src='data:image/png;base64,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' alt='FinnApp Agro'>
+      <span class='fa-shell-ctx'>Plan de proyecto · Adeco</span>
+    </div>
+    <div class='fa-head'>
+      <p class='fa-eyebrow'>Seguimiento del plan</p>
+      <h1>Avance del proyecto FinnApp Agro · Adeco</h1>
+    </div>
+    <p class='fa-lead' data-fase='antes' hidden>El proyecto arranca el <b data-draw='h-inicio' data-source='resumen' data-field='inicio' data-row='0'>—</b>. La etapa 1 cierra el <b data-draw='h-fin-e1' data-source='resumen' data-field='fin_etapa1' data-row='0'>—</b> y el módulo de planificación y presupuesto entra en producción el <b data-draw='h-fin' data-source='resumen' data-field='fin' data-row='0'>—</b>.</p>
+    <p class='fa-lead' data-fase='en_curso'>Avance real de <b data-draw='k-real' class='dash-skeleton' data-source='resumen' data-field='real_pct' data-row='0'>—</b> contra <b data-draw='k-plan' data-source='resumen' data-field='plan_pct' data-row='0'>—</b> previsto a la fecha. Faltan <b data-draw='h-restantes' data-source='resumen' data-field='dias_restantes' data-row='0'>—</b> días hábiles para el cierre del plan, el <b data-draw='h-fin' data-source='resumen' data-field='fin' data-row='0'>—</b>.</p>
+    <p class='fa-lead' data-fase='terminado' hidden>El plan terminó el <b data-draw='h-fin' data-source='resumen' data-field='fin' data-row='0'>—</b> con un avance real de <b data-draw='k-real' data-source='resumen' data-field='real_pct' data-row='0'>—</b>.</p>
+    <p class='fa-sub'>Integración con DataValer, expendio de combustible, tolvas, tablero de rindes y módulo de planificación y presupuesto agrícola. Los datos se leen del Google Sheets del proyecto cada vez que se abre la página. Última lectura: <b data-draw='fecha-copia'>—</b>.</p>
+    <div class='fa-seg' role='tablist' aria-label='Formato'>
+      <button role='tab' aria-selected='true' aria-controls='panel'>Panel</button>
+      <button role='tab' aria-selected='false' aria-controls='relato'>Relato</button>
+      <button role='tab' aria-selected='false' aria-controls='analisis'>Análisis visual</button>
+    </div>
+  </header>
+
+  <section class='fa-vista' id='panel' role='tabpanel' aria-label='Panel'>
+    <div class='fa-kpis' id='indicadores'>
+      <article class='fa-card fa-kpi' id='kpi-avance'>
+        <h3>Avance real</h3>
+        <p class='fa-kpi-value'><span data-draw='k-real' class='dash-skeleton' data-source='resumen' data-field='real_pct' data-row='0' data-fetchpriority='high'>—</span></p>
+        <div class='fa-bullet' data-draw='k-bullet' data-source='resumen' aria-hidden='true'></div>
+        <p class='fa-kpi-sub'>Previsto a la fecha: <span data-draw='k-plan' data-source='resumen' data-field='plan_pct' data-row='0'>—</span>. Desvío: <span data-draw='k-desvio' data-source='resumen' data-field='desvio_pp' data-row='0'>—</span>.</p>
+      </article>
+      <article class='fa-card fa-kpi' id='kpi-hitos'>
+        <h3>Hitos cumplidos</h3>
+        <p class='fa-kpi-value'><span data-draw='k-hitos' class='dash-skeleton' data-source='resumen' data-field='hitos_cumplidos' data-row='0'>—</span><small>de <span data-draw='k-hitos-total' data-source='resumen' data-field='hitos_total' data-row='0'>—</span></small></p>
+        <p class='fa-kpi-sub' data-cuando='prox_hito'>Próximo: <span data-draw='k-prox-hito' data-source='resumen' data-field='prox_hito_corto' data-row='0'>—</span>, el <span data-draw='k-prox-hito-fecha' data-source='resumen' data-field='prox_hito_fecha' data-row='0'>—</span>. Faltan <span data-draw='k-prox-hito-dias' data-source='resumen' data-field='prox_hito_dias' data-row='0'>—</span> días hábiles.</p>
+        <p class='fa-kpi-sub' data-cuando='!prox_hito' hidden>Todos los hitos del plan figuran como cumplidos.</p>
+      </article>
+      <article class='fa-card fa-kpi' id='kpi-tareas'>
+        <h3>Tareas completadas</h3>
+        <p class='fa-kpi-value'><span data-draw='k-completadas' class='dash-skeleton' data-source='resumen' data-field='completadas' data-row='0'>—</span><small>de <span data-draw='k-tareas-total' data-source='resumen' data-field='tareas_total' data-row='0'>—</span></small></p>
+        <p class='fa-kpi-sub'>En curso: <span data-draw='k-en-curso' data-source='resumen' data-field='en_curso' data-row='0'>—</span>. Sin iniciar: <span data-draw='k-no-iniciadas' data-source='resumen' data-field='no_iniciadas' data-row='0'>—</span>.</p>
+      </article>
+      <article class='fa-card fa-kpi' id='kpi-alertas'>
+        <h3>Tareas con alerta</h3>
+        <p class='fa-kpi-value'><span data-draw='k-alertas' class='dash-skeleton' data-source='resumen' data-field='alertas' data-row='0'>—</span></p>
+        <p class='fa-kpi-sub'>Vencidas sin completar: <span data-draw='k-vencidas' data-source='resumen' data-field='vencidas' data-row='0'>—</span>. Demoradas: <span data-draw='k-demoradas' data-source='resumen' data-field='demoradas' data-row='0'>—</span>. Bloqueadas: <span data-draw='k-bloqueadas' data-source='resumen' data-field='bloqueadas' data-row='0'>—</span>.</p>
+      </article>
+      <article class='fa-card fa-kpi' id='kpi-reuniones'>
+        <h3>Reuniones con Meet creado</h3>
+        <p class='fa-kpi-value'><span data-draw='k-reuniones-creadas' class='dash-skeleton' data-source='resumen' data-field='reuniones_creadas' data-row='0'>—</span><small>de <span data-draw='k-reuniones-total' data-source='resumen' data-field='reuniones_total' data-row='0'>—</span></small></p>
+        <p class='fa-kpi-sub' data-cuando='prox_reunion'>Próxima: <span data-draw='k-prox-reunion-fecha' data-source='resumen' data-field='prox_reunion_fecha' data-row='0'>—</span>, con <span data-draw='k-prox-reunion-con' data-source='resumen' data-field='prox_reunion_con' data-row='0'>—</span>.</p>
+        <p class='fa-kpi-sub'>Sin hora confirmada: <span data-draw='k-sin-hora' data-source='resumen' data-field='reuniones_sin_hora' data-row='0'>—</span>.</p>
+      </article>
+      <article class='fa-card fa-kpi' id='kpi-dependencias'>
+        <h3>Dependencias externas</h3>
+        <p class='fa-kpi-value'><span data-draw='k-deps' class='dash-skeleton' data-source='resumen' data-field='deps_total' data-row='0'>—</span></p>
+        <p class='fa-kpi-sub' data-cuando='prox_dep_fecha'>Próxima fecha límite: <span data-draw='k-prox-dep-fecha' data-source='resumen' data-field='prox_dep_fecha' data-row='0'>—</span>, a cargo de <span data-draw='k-prox-dep-resp' data-source='resumen' data-field='prox_dep_resp' data-row='0'>—</span>.</p>
+        <p class='fa-kpi-sub'>Con la fecha límite vencida: <span data-draw='k-deps-vencidas' data-source='resumen' data-field='deps_vencidas' data-row='0'>—</span>.</p>
+      </article>
+    </div>
+
+    <section class='fa-card' id='cronograma'>
+      <h2>Cronograma por desarrollo</h2>
+      <p class='fa-note'>Cada barra va del inicio al fin planificado del desarrollo. La parte llena es el trabajo completado. Los rombos son los hitos de puesta en producción y la franja sombreada es el receso de enero.</p>
+      <div class='fa-chart dash-skeleton' data-draw='cronograma' data-source='por_desarrollo hitos resumen feriados dependencias' data-fetchpriority='high'></div>
+    </section>
+
+    <div class='fa-grid2'>
+      <section class='fa-card' id='avance-por-desarrollo'>
+        <h2>Avance por desarrollo</h2>
+        <p class='fa-note'>Días hábiles de tareas completadas sobre el total de cada desarrollo. La raya vertical marca lo previsto a la fecha.</p>
+        <div class='fa-chart fa-chart--bajo dash-skeleton' data-draw='avance-desarrollos' data-source='por_desarrollo'></div>
+      </section>
+      <section class='fa-card' id='estado-tareas'>
+        <h2>Estado de las tareas</h2>
+        <p class='fa-note'>Cantidad de tareas según la columna Estado del plan, sin contar resúmenes ni hitos.</p>
+        <div class='fa-chart fa-chart--bajo dash-skeleton' data-draw='estados' data-source='estados'></div>
+      </section>
+    </div>
+
+    <section class='fa-card' id='curva-avance'>
+      <h2>Curva de avance planificada</h2>
+      <p class='fa-note'>Porcentaje acumulado del trabajo que el plan prevé terminado al cierre de cada viernes. Desde el inicio del proyecto, el punto marca el avance real de hoy.</p>
+      <div class='fa-chart dash-skeleton' data-draw='curva' data-source='curva resumen'></div>
+    </section>
+
+    <section class='fa-card' id='proximas-dos-semanas'>
+      <h2>Próximas dos semanas</h2>
+      <p class='fa-note'>Tareas e hitos sin completar que empiezan o siguen en curso en los próximos 14 días, más los que tienen la fecha de fin vencida.</p>
+      <div class='fa-tablewrap dash-skeleton' data-espera='proximas'>
+        <table class='fa-table' data-source='proximas' data-row-key='edt'>
+          <thead><tr><th data-field='actividad'>Actividad</th><th data-field='desarrollo'>Desarrollo</th><th data-field='inicio'>Inicio</th><th data-field='fin'>Fin</th><th data-field='estado'>Estado</th></tr></thead>
+          <tbody data-draw='tabla-proximas'></tbody>
+        </table>
+      </div>
+      <p class='fa-msg' data-draw='msg-proximas'></p>
+    </section>
+
+    <section class='fa-card' id='proximas-reuniones'>
+      <h2>Próximas reuniones</h2>
+      <p class='fa-note'>Las próximas ocho reuniones de la hoja Reuniones. Si la fecha no está confirmada, se muestra la sugerida.</p>
+      <div class='fa-tablewrap dash-skeleton' data-espera='reuniones resumen'>
+        <table class='fa-table' data-source='reuniones' data-row-key='edt'>
+          <thead><tr><th data-field='fecha'>Fecha</th><th data-field='hora'>Hora</th><th data-field='actividad'>Reunión</th><th data-field='con'>Con</th><th data-field='estado'>Estado</th></tr></thead>
+          <tbody data-draw='tabla-reuniones'></tbody>
+        </table>
+      </div>
+      <p class='fa-msg' data-draw='msg-reuniones'></p>
+    </section>
+
+    <section class='fa-card' id='dependencias-externas'>
+      <h2>Dependencias externas</h2>
+      <p class='fa-note'>Entregas de Adeco, Finnegans o DataValer de las que depende el plan, ordenadas por fecha límite.</p>
+      <div class='fa-tablewrap dash-skeleton' data-espera='dependencias'>
+        <table class='fa-table fa-table--ancha' data-source='dependencias' data-row-key='n'>
+          <thead><tr><th data-field='limite'>Fecha límite</th><th data-field='desarrollo'>Desarrollo</th><th data-field='dependencia'>Dependencia</th><th data-field='responsable'>Responsable</th><th data-field='nivel'>Impacto</th><th data-field='accion'>Acción</th></tr></thead>
+          <tbody data-draw='tabla-dependencias'></tbody>
+        </table>
+      </div>
+      <p class='fa-msg' data-draw='msg-dependencias'></p>
+    </section>
+
+    <details class='fa-card fa-details' id='definiciones'>
+      <summary>Cómo se calcula cada indicador</summary>
+      <dl>
+        <dt>Avance real</dt>
+        <dd>Días hábiles de las tareas en estado Completado sobre el total de días hábiles de las tareas del plan. Una tarea en curso no suma hasta que se marca como completada.</dd>
+        <dt>Previsto a la fecha</dt>
+        <dd>Días hábiles que el plan asigna desde el inicio de cada tarea hasta hoy inclusive, con feriados, días no laborables y receso descontados según la hoja Calendario.</dd>
+        <dt>Desvío</dt>
+        <dd>Diferencia en puntos porcentuales entre el avance real y el previsto. Un valor negativo indica atraso.</dd>
+        <dt>Hitos cumplidos</dt>
+        <dd>Un hito figura cumplido cuando la tarea que lo precede está en estado Completado en el plan.</dd>
+        <dt>Tareas con alerta</dt>
+        <dd>Tareas con la fecha de fin anterior a hoy que no figuran como Completado, más las marcadas como Demorado o Bloqueado. Cada tarea cuenta una sola vez.</dd>
+        <dt>Reuniones con Meet creado</dt>
+        <dd>Filas de la hoja Reuniones con el enlace de Meet ya generado. El tablero no muestra invitados ni enlaces.</dd>
+        <dt>Fechas</dt>
+        <dd>Hoy se toma en la hora de Argentina. Las fechas del plan se recalculan en el Google Sheets cuando cambia una duración o un feriado.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class='fa-vista' id='relato' role='tabpanel' aria-label='Relato' hidden>
+    <div class='fa-relato'>
+      <div class='fa-relato-pasos'>
+        <article class='fa-paso is-activo' data-paso='1'>
+          <p class='fa-eyebrow'>El plan</p>
+          <h3><span data-draw='dato' data-fmt='texto' data-source='concentracion' data-field='cantidad' data-row='0'>—</span> desarrollos entre el <span data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='inicio' data-row='0'>—</span> y el <span data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='fin' data-row='0'>—</span></h3>
+          <p>El plan de FinnApp para Adeco suma <b data-draw='dato' data-fmt='texto' data-source='resumen' data-field='dias_total' data-row='0'>—</b> días hábiles de tareas. Cada barra del gráfico es un desarrollo, desde su primera tarea hasta su puesta en producción.</p>
+        </article>
+        <article class='fa-paso' data-paso='2'>
+          <p class='fa-eyebrow'>Etapa 1</p>
+          <h3>Cuatro desarrollos en secuencia</h3>
+          <p>La integración con DataValer, el expendio de combustible, las tolvas y el tablero de rindes van uno detrás del otro. Cada uno empieza cuando el anterior entra en producción.</p>
+          <p>La etapa 1 cierra el <b data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='fin_etapa1' data-row='0'>—</b>.</p>
+        </article>
+        <article class='fa-paso' data-paso='3'>
+          <p class='fa-eyebrow'>Etapa 2</p>
+          <h3>El módulo de planificación corre en paralelo</h3>
+          <p>El módulo de planificación y presupuesto agrícola arranca el <b data-draw='dato' data-fmt='fecha' data-source='por_desarrollo' data-field='inicio' data-where='desarrollo=Módulo de planificación y presupuesto agrícola'>—</b> y termina el <b data-draw='dato' data-fmt='fecha' data-source='por_desarrollo' data-field='fin' data-where='desarrollo=Módulo de planificación y presupuesto agrícola'>—</b>.</p>
+          <p>Suma <b data-draw='dato' data-fmt='texto' data-source='por_desarrollo' data-field='dias' data-where='desarrollo=Módulo de planificación y presupuesto agrícola'>—</b> días hábiles de tareas.</p>
+        </article>
+        <article class='fa-paso' data-paso='4'>
+          <p class='fa-eyebrow'>Calendario</p>
+          <h3>El receso de enero</h3>
+          <p>Del <b data-draw='dato' data-fmt='fecha' data-source='receso' data-field='inicio' data-row='0'>—</b> al <b data-draw='dato' data-fmt='fecha' data-source='receso' data-field='fin' data-row='0'>—</b> el equipo no trabaja. Son <b data-draw='dato' data-fmt='texto' data-source='receso' data-field='dias' data-row='0'>—</b> días hábiles que las fechas del plan ya descuentan, igual que los feriados.</p>
+        </article>
+        <article class='fa-paso' data-paso='5'>
+          <p class='fa-eyebrow'>Hitos</p>
+          <h3><span data-draw='dato' data-fmt='texto' data-source='resumen' data-field='hitos_total' data-row='0'>—</span> hitos de puesta en producción</h3>
+          <p>Cada desarrollo termina con un hito, y la etapa 1 suma el de su cierre.</p>
+          <p data-cuando='prox_hito'>El próximo es <b data-draw='dato' data-fmt='texto' data-source='resumen' data-field='prox_hito_corto' data-row='0'>—</b>, el <b data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='prox_hito_fecha' data-row='0'>—</b>.</p>
+        </article>
+        <article class='fa-paso' data-paso='6'>
+          <p class='fa-eyebrow'>Hoy</p>
+          <h3>Dónde está el proyecto</h3>
+          <p data-fase='antes' hidden>El proyecto arranca el <b data-draw='dato' data-fmt='larga' data-source='resumen' data-field='inicio' data-row='0'>—</b>. Hasta ese día no hay avance para medir.</p>
+          <p data-fase='en_curso'>El avance real es de <b data-draw='dato' data-fmt='pct' data-source='resumen' data-field='real_pct' data-row='0'>—</b> contra <b data-draw='dato' data-fmt='pct' data-source='resumen' data-field='plan_pct' data-row='0'>—</b> previsto a la fecha. La línea marca el día de hoy.</p>
+          <p data-fase='terminado' hidden>El plan terminó el <b data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='fin' data-row='0'>—</b> con <b data-draw='dato' data-fmt='pct' data-source='resumen' data-field='real_pct' data-row='0'>—</b> de avance real.</p>
+        </article>
+        <article class='fa-paso' data-paso='7'>
+          <p class='fa-eyebrow'>Dependencias</p>
+          <h3>Lo que depende de otros</h3>
+          <p>Hay <b data-draw='dato' data-fmt='texto' data-source='deps_resumen' data-field='total' data-row='0'>—</b> dependencias externas y <b data-draw='dato' data-fmt='texto' data-source='deps_resumen' data-field='antes_etapa1' data-row='0'>—</b> vencen antes del cierre de la etapa 1. Los puntos rojos tienen impacto alto.</p>
+          <p data-cuando='prox_dep_fecha'>La próxima vence el <b data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='prox_dep_fecha' data-row='0'>—</b> y está a cargo de <b data-draw='dato' data-fmt='texto' data-source='resumen' data-field='prox_dep_resp' data-row='0'>—</b>.</p>
+        </article>
+      </div>
+      <div class='fa-relato-graf paso-1'>
+        <div class='fa-chart dash-skeleton' data-draw='relato' data-source='por_desarrollo hitos resumen feriados dependencias'></div>
+      </div>
+    </div>
+  </section>
+
+  <section class='fa-vista' id='analisis' role='tabpanel' aria-label='Análisis visual' hidden>
+    <div class='fa-analisis'>
+      <section id='analisis-avance'>
+        <p class='fa-eyebrow'>Análisis visual</p>
+        <div class='fa-cifra'>
+          <span class='fa-cifra-num' data-draw='dato' data-fmt='pct' data-source='resumen' data-field='real_pct' data-row='0'>—</span>
+          <div>
+            <p>del trabajo del plan está completado.</p>
+            <p data-fase='antes' hidden>El proyecto arranca el <b data-draw='dato' data-fmt='larga' data-source='resumen' data-field='inicio' data-row='0'>—</b>.</p>
+            <p data-fase='en_curso'>El plan preveía <b data-draw='dato' data-fmt='pct' data-source='resumen' data-field='plan_pct' data-row='0'>—</b> a esta fecha.</p>
+            <p data-fase='terminado' hidden>El plan cerró el <b data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='fin' data-row='0'>—</b>.</p>
+          </div>
+        </div>
+      </section>
+      <section id='analisis-cronograma'>
+        <h2><span data-draw='dato' data-fmt='texto' data-source='concentracion' data-field='cantidad' data-row='0'>—</span> desarrollos entre el <span data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='inicio' data-row='0'>—</span> y el <span data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='fin' data-row='0'>—</span></h2>
+        <p class='fa-note'>Cuatro desarrollos en secuencia forman la etapa 1. El módulo de planificación corre en paralelo.</p>
+        <div class='fa-card'><div class='fa-chart dash-skeleton' data-draw='cronograma' data-source='por_desarrollo hitos resumen feriados dependencias'></div></div>
+      </section>
+      <section id='analisis-peso'>
+        <h2><span data-draw='dato' data-fmt='texto' data-source='concentracion' data-field='lider' data-row='0'>—</span> concentra el <span data-draw='dato' data-fmt='pct' data-source='concentracion' data-field='lider_pct' data-row='0'>—</span> de los días de trabajo</h2>
+        <p class='fa-note'>Días hábiles de tareas de cada desarrollo. Entre los cinco suman <span data-draw='dato' data-fmt='texto' data-source='concentracion' data-field='total_dias' data-row='0'>—</span>.</p>
+        <div class='fa-card'><div class='fa-chart fa-chart--bajo dash-skeleton' data-draw='dias-desarrollo' data-source='por_desarrollo concentracion'></div></div>
+      </section>
+      <section id='analisis-curva'>
+        <h2>La curva planificada se frena en el receso de enero</h2>
+        <p class='fa-note'>Porcentaje acumulado del trabajo que el plan prevé terminado al cierre de cada viernes. La franja sombreada es el receso.</p>
+        <div class='fa-card'><div class='fa-chart dash-skeleton' data-draw='curva' data-source='curva resumen'></div></div>
+      </section>
+      <section id='analisis-hitos'>
+        <h2 data-cuando='prox_hito'>El próximo hito es <span data-draw='dato' data-fmt='texto' data-source='resumen' data-field='prox_hito_corto' data-row='0'>—</span>, el <span data-draw='dato' data-fmt='fecha' data-source='resumen' data-field='prox_hito_fecha' data-row='0'>—</span></h2>
+        <h2 data-cuando='!prox_hito' hidden>Todos los hitos del plan están cumplidos</h2>
+        <p class='fa-note'>Los <span data-draw='dato' data-fmt='texto' data-source='resumen' data-field='hitos_total' data-row='0'>—</span> hitos del plan sobre el calendario. Verde: cumplido. Rojo: vencido sin cumplir.</p>
+        <div class='fa-card'><div class='fa-chart dash-skeleton' data-draw='hitos-linea' data-source='hitos resumen'></div></div>
+      </section>
+      <section id='analisis-dependencias'>
+        <h2><span data-draw='dato' data-fmt='texto' data-source='deps_resumen' data-field='antes_etapa1' data-row='0'>—</span> de las <span data-draw='dato' data-fmt='texto' data-source='deps_resumen' data-field='total' data-row='0'>—</span> dependencias externas vencen antes del cierre de la etapa 1</h2>
+        <p class='fa-note'>Cada punto es una fecha límite. Rojo: impacto alto. Ámbar: impacto medio.</p>
+        <div class='fa-card'><div class='fa-chart dash-skeleton' data-draw='deps-linea' data-source='dependencias resumen'></div></div>
+      </section>
+    </div>
+  </section>
+</div>
+</main>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js'></script>
+<script>
+{
+  const loaders = {};
+  const calcs = {};
+  const draws = new Map();
+  const alCargar = [];
+  const valores = {};
+  let falla = null;
+  const estado = (id) => {
+    if (id in valores) return {status: 'ok', data: valores[id], columns: [], refreshing: false, truncated: false, meta: []};
+    return {status: falla ? 'error' : 'loading', data: [], columns: [], refreshing: false, truncated: false, message: falla};
+  };
+  window.dash = {
+    loader: (id, o) => { loaders[id] = o; },
+    calc: (id, o) => { calcs[id] = o; },
+    draw: (nombre, fn) => { draws.set(nombre, fn); },
+    onData: (fn) => { alCargar.push(fn); },
+    data: (id) => estado(id),
+    colors: ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)', 'var(--serie-4)', 'var(--serie-5)'],
+    setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (e) { /* sin historial */ } },
+    params: () => ({}),
+    setParams: () => {},
+    resetParams: () => {},
+    refresh: () => {}
+  };
+
+  const cargar = () => {
+    try {
+      const texto = String(window.DATOS_CSV || '');
+      const salida = loaders.datos.fn({answer: texto, items: [texto]});
+      valores.datos = Array.isArray(salida) ? salida : salida.rows;
+      let pendientes = Object.keys(calcs);
+      for (let vuelta = 0; pendientes.length && vuelta < 50; vuelta++) {
+        pendientes = pendientes.filter((id) => {
+          const c = calcs[id];
+          if (!c.inputs.every((i) => i in valores)) return true;
+          valores[id] = c.fn(...c.inputs.map((i) => valores[i]));
+          return false;
+        });
+      }
+    } catch (e) {
+      falla = e && e.message ? e.message : 'No se pudieron leer los datos.';
+      Object.keys(valores).forEach((k) => delete valores[k]);
+      console.error(e);
+    }
+  };
+
+  const visible = (el) => !el.closest('[hidden]');
+  const dibujar = () => {
+    alCargar.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
+    draws.forEach((fn, nombre) => {
+      document.querySelectorAll(`[data-draw="${nombre}"]`).forEach((el) => {
+        if (!visible(el)) return;
+        try { fn(el); } catch (e) { console.error(nombre, e); }
+      });
+    });
+  };
+  window.faDibujar = dibujar;
+  window.faFallar = (mensaje) => { falla = mensaje; dibujar(); };
+
+  dash.draw('fecha-copia', (el) => {
+    const f = String(window.DATOS_FECHA || '');
+    const m = f.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    el.textContent = m ? `${m[3]}/${m[2]}/${m[1]} a las ${m[4]}:${m[5]}` : '—';
+  });
+
+  window.faIniciar = () => {
+    cargar();
+    dibujar();
+    let ancho = document.documentElement.clientWidth;
+    let espera = 0;
+    const ro = new ResizeObserver(() => {
+      const nuevo = document.documentElement.clientWidth;
+      if (nuevo === ancho) return;
+      ancho = nuevo;
+      clearTimeout(espera);
+      espera = setTimeout(dibujar, 120);
+    });
+    ro.observe(document.documentElement);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibujar);
+  };
+}
+</script>
+<script>
+dash.loader('datos', {
+  description: 'Toma la exportación CSV de la hoja «Datos» (llega como texto o en base64) y arma una fila por renglón, con los encabezados de la primera fila como columnas.',
+  fn: ({answer, items}) => {
+    const textos = [];
+    const juntar = (v) => {
+      if (typeof v === 'string') textos.push(v);
+      else if (Array.isArray(v)) v.forEach(juntar);
+      else if (v && typeof v === 'object') Object.values(v).forEach(juntar);
+    };
+    juntar(items && items.length ? items : answer);
+    const comoCsv = (s) => {
+      if (s.includes('t_edt')) return s;
+      const b = s.replace(/\s+/g, '');
+      if (b.length < 40 || !/^[A-Za-z0-9+/=_-]+$/.test(b)) return null;
+      try {
+        const bin = atob(b.replace(/-/g, '+').replace(/_/g, '/'));
+        const txt = new TextDecoder('utf-8').decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+        return txt.includes('t_edt') ? txt : null;
+      } catch (e) {
+        return null;
+      }
+    };
+    let csv = null;
+    for (const t of textos) {
+      csv = comoCsv(t);
+      if (csv) break;
+    }
+    if (!csv) {
+      const aviso = textos.find((t) => /error|denied|not found|permission|forbidden/i.test(t));
+      throw new Error(aviso || 'La respuesta de Google Drive no trae la hoja de datos del tablero.');
+    }
+    csv = csv.replace(/^﻿/, '');
+    const filas = [];
+    let fila = [];
+    let celda = '';
+    let entreComillas = false;
+    for (let i = 0; i < csv.length; i++) {
+      const c = csv[i];
+      if (entreComillas) {
+        if (c === '"') {
+          if (csv[i + 1] === '"') { celda += '"'; i++; } else entreComillas = false;
+        } else celda += c;
+      } else if (c === '"') entreComillas = true;
+      else if (c === ',') { fila.push(celda); celda = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && csv[i + 1] === '\n') i++;
+        fila.push(celda); filas.push(fila); fila = []; celda = '';
+      } else celda += c;
+    }
+    if (celda !== '' || fila.length) { fila.push(celda); filas.push(fila); }
+    const encabezado = filas.shift() || [];
+    const columnas = encabezado.map((h, j) => ({h: h.trim(), j})).filter((x) => x.h);
+    const rows = filas
+      .filter((f) => f.some((v) => v.trim() !== ''))
+      .map((f) => {
+        const o = {};
+        columnas.forEach(({h, j}) => {
+          const v = (f[j] ?? '').trim();
+          o[h] = v === '' ? null : h === 't_dias' && !isNaN(Number(v.replace(',', '.'))) ? Number(v.replace(',', '.')) : v;
+        });
+        return o;
+      });
+    return {columns: columnas.map((x) => x.h), rows};
+  }
+});
+
+dash.calc('tareas', {
+  title: 'Tareas del plan',
+  description: 'Filas de la hoja «Plan de proyecto» con su tipo según la EDT: resumen si tiene subtareas, hito si dura 0 días, tarea en el resto.',
+  inputs: ['datos'],
+  fn: (datos) => {
+    const iso = (v) => {
+      if (!v) return null;
+      const s = String(v).trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : s.slice(0, 10);
+    };
+    const filas = datos.filter((d) => d.t_edt);
+    const codigos = filas.map((d) => String(d.t_edt).trim());
+    return filas.map((d, i) => {
+      const edt = codigos[i];
+      const esResumen = codigos.some((c) => c.startsWith(edt + '.'));
+      const dias = Number(d.t_dias) || 0;
+      return {
+        edt,
+        desarrollo: d.t_desarrollo,
+        actividad: d.t_actividad,
+        entregable: d.t_entregable,
+        dias,
+        inicio: iso(d.t_inicio),
+        fin: iso(d.t_fin),
+        dependencia: d.t_dependencia,
+        estado: String(d.t_estado || 'No iniciado').trim(),
+        reunion: d.t_reunion,
+        tipo: esResumen ? 'resumen' : dias === 0 ? 'hito' : 'tarea',
+        nivel: edt.split('.').length - 5
+      };
+    });
+  }
+});
+
+dash.calc('feriados', {
+  title: 'Feriados y días sin trabajo',
+  description: 'Fechas de la hoja «Calendario»: feriados, días no laborables y receso del equipo.',
+  inputs: ['datos'],
+  fn: (datos) => {
+    const iso = (v) => {
+      if (!v) return null;
+      const s = String(v).trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : s.slice(0, 10);
+    };
+    return datos.filter((d) => d.c_fecha).map((d) => ({fecha: iso(d.c_fecha), motivo: d.c_motivo, tipo: d.c_tipo}));
+  }
+});
+
+dash.calc('calendario', {
+  title: 'Días hábiles del proyecto',
+  description: 'Cada día entre el inicio y el fin del plan, si es hábil y cuántos días hábiles van acumulados hasta esa fecha.',
+  inputs: ['tareas', 'feriados'],
+  fn: (tareas, feriados) => {
+    const fechas = tareas.flatMap((t) => [t.inicio, t.fin]).filter(Boolean).sort();
+    if (!fechas.length) return [];
+    const libres = new Map(feriados.map((f) => [f.fecha, f.motivo]));
+    const nombres = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const filas = [];
+    let acumulado = 0;
+    const d = new Date(fechas[0] + 'T00:00:00Z');
+    const fin = new Date(fechas[fechas.length - 1] + 'T00:00:00Z');
+    while (d <= fin) {
+      const fecha = d.toISOString().slice(0, 10);
+      const w = d.getUTCDay();
+      const habil = w !== 0 && w !== 6 && !libres.has(fecha);
+      if (habil) acumulado += 1;
+      filas.push({fecha, dia: nombres[w], habil, motivo: libres.get(fecha) || null, acumulado});
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    return filas;
+  }
+});
+
+dash.calc('reuniones', {
+  title: 'Reuniones',
+  description: 'Filas de la hoja «Reuniones», sin invitados ni enlaces de Meet, ordenadas por fecha (la confirmada, o la sugerida si no hay otra).',
+  inputs: ['datos'],
+  fn: (datos) => {
+    const iso = (v) => {
+      if (!v) return null;
+      const s = String(v).trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : s.slice(0, 10);
+    };
+    const hora = (v) => {
+      if (v == null || v === '') return null;
+      const m = String(v).match(/(\d{1,2}):(\d{2})/);
+      if (m) return `${m[1].padStart(2, '0')}:${m[2]}`;
+      const f = Number(String(v).replace(',', '.'));
+      if (!isNaN(f) && f > 0 && f < 1) {
+        const min = Math.round(f * 1440);
+        return `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+      }
+      return String(v);
+    };
+    return datos
+      .filter((d) => d.m_edt)
+      .map((d) => ({
+        edt: String(d.m_edt).trim(),
+        actividad: d.m_actividad,
+        con: d.m_con,
+        sugerida: iso(d.m_sugerida),
+        confirmada: iso(d.m_confirmada),
+        hora: hora(d.m_hora),
+        estado: d.m_estado,
+        fecha: iso(d.m_confirmada) || iso(d.m_sugerida)
+      }))
+      .sort((a, b) => d3.ascending(a.fecha, b.fecha));
+  }
+});
+
+dash.calc('dependencias', {
+  title: 'Dependencias externas',
+  description: 'Filas de la hoja «Dependencias y riesgos», ordenadas por fecha límite. El nivel es la primera palabra de la columna Impacto.',
+  inputs: ['datos'],
+  fn: (datos) => {
+    const iso = (v) => {
+      if (!v) return null;
+      const s = String(v).trim();
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : s.slice(0, 10);
+    };
+    const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    return datos
+      .filter((d) => d.r_dependencia)
+      .map((d, i) => ({
+        n: i + 1,
+        desarrollo: d.r_desarrollo,
+        dependencia: d.r_dependencia,
+        responsable: d.r_responsable,
+        impacto: d.r_impacto,
+        nivel: (String(d.r_impacto || '').match(/^\s*(Alto|Medio|Bajo)/i) || [])[1] || null,
+        limite: iso(d.r_limite),
+        accion: d.r_accion,
+        vencida: Boolean(iso(d.r_limite) && iso(d.r_limite) < hoy)
+      }))
+      .sort((a, b) => d3.ascending(a.limite, b.limite));
+  }
+});
+
+dash.calc('por_desarrollo', {
+  title: 'Avance por desarrollo',
+  description: 'Para cada desarrollo: fechas planificadas, avance real (días de tareas completadas sobre el total) y avance previsto a hoy, con feriados y receso descontados.',
+  inputs: ['tareas', 'calendario'],
+  fn: (tareas, calendario) => {
+    const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const dia = new Map(calendario.map((c) => [c.fecha, c]));
+    const ultimo = calendario[calendario.length - 1];
+    const acum = (f) => (!ultimo || f < calendario[0].fecha ? 0 : f > ultimo.fecha ? ultimo.acumulado : dia.get(f).acumulado);
+    const habilesEntre = (a, b) => (b < a ? 0 : acum(b) - acum(a) + (dia.get(a)?.habil ? 1 : 0));
+    const previsto = (t) => (t.inicio > hoy ? 0 : Math.min(t.dias, habilesEntre(t.inicio, t.fin < hoy ? t.fin : hoy)));
+    const cortos = {
+      'Integración con DataValer': 'DataValer',
+      'Expendio de combustible': 'Combustible',
+      'Tolvas': 'Tolvas',
+      'Tablero de gestión de rindes y presupuesto': 'Tablero de rindes',
+      'Módulo de planificación y presupuesto agrícola': 'Módulo de planificación'
+    };
+    const fuera = new Set(['FinnApp', 'Etapa 1', 'Etapa 2']);
+    const nombres = [];
+    tareas.forEach((t) => {
+      if (t.tipo === 'tarea' && !fuera.has(t.desarrollo) && !nombres.includes(t.desarrollo)) nombres.push(t.desarrollo);
+    });
+    return nombres.map((nombre, orden) => {
+      const propias = tareas.filter((t) => t.desarrollo === nombre && t.tipo === 'tarea');
+      const total = d3.sum(propias, (t) => t.dias);
+      const hechos = d3.sum(propias.filter((t) => t.estado === 'Completado'), (t) => t.dias);
+      const hito = tareas.filter((t) => t.desarrollo === nombre && t.tipo === 'hito').sort((a, b) => d3.descending(a.fin, b.fin))[0];
+      return {
+        desarrollo: nombre,
+        corto: cortos[nombre] || nombre,
+        orden: orden + 1,
+        inicio: d3.min(propias, (t) => t.inicio),
+        fin: d3.max(propias, (t) => t.fin),
+        dias: total,
+        dias_completados: hechos,
+        real_pct: total ? Math.round((100 * hechos) / total) : 0,
+        plan_pct: total ? Math.round((100 * d3.sum(propias, previsto)) / total) : 0,
+        tareas: propias.length,
+        tareas_completadas: propias.filter((t) => t.estado === 'Completado').length,
+        hito: hito ? hito.actividad : null,
+        hito_fecha: hito ? hito.fin : null,
+        hito_estado: hito ? hito.estado : null
+      };
+    });
+  }
+});
+
+dash.calc('hitos', {
+  title: 'Hitos',
+  description: 'Tareas de 0 días del plan. Un hito figura Cumplido cuando la tarea anterior está Completado en la hoja del plan.',
+  inputs: ['tareas'],
+  fn: (tareas) => {
+    const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    return tareas
+      .filter((t) => t.tipo === 'hito')
+      .sort((a, b) => d3.ascending(a.fin, b.fin) || d3.ascending(a.edt, b.edt))
+      .map((t) => {
+        const n = (String(t.actividad || '').match(/^Hito\s+(\d+)/i) || [])[1];
+        const partes = String(t.actividad || '').split('·').map((s) => s.trim());
+        return {
+          edt: t.edt,
+          codigo: n ? `H${n}` : /^cierre/i.test(t.actividad || '') ? 'Cierre' : 'Hito',
+          nombre: t.actividad,
+          corto: n ? partes[1] || partes[0] : partes[0],
+          desarrollo: t.desarrollo,
+          fecha: t.fin,
+          estado: t.estado,
+          vencido: t.estado !== 'Cumplido' && t.fin < hoy
+        };
+      });
+  }
+});
+
+dash.calc('estados', {
+  title: 'Tareas por estado',
+  description: 'Cantidad de tareas (sin resúmenes ni hitos) y sus días hábiles, según la columna Estado del plan.',
+  inputs: ['tareas'],
+  fn: (tareas) => {
+    const trabajo = tareas.filter((t) => t.tipo === 'tarea');
+    const orden = ['Completado', 'En curso', 'No iniciado', 'Demorado', 'Bloqueado'];
+    trabajo.forEach((t) => {
+      if (!orden.includes(t.estado)) orden.push(t.estado);
+    });
+    return orden.map((estado) => {
+      const propias = trabajo.filter((t) => t.estado === estado);
+      return {estado, tareas: propias.length, dias: d3.sum(propias, (t) => t.dias)};
+    });
+  }
+});
+
+dash.calc('curva', {
+  title: 'Curva de avance planificada',
+  description: 'Porcentaje acumulado de días hábiles de tareas que el plan prevé terminados al cierre de cada viernes.',
+  inputs: ['tareas', 'calendario'],
+  fn: (tareas, calendario) => {
+    if (!calendario.length) return [];
+    const dia = new Map(calendario.map((c) => [c.fecha, c]));
+    const ultimo = calendario[calendario.length - 1];
+    const acum = (f) => (f < calendario[0].fecha ? 0 : f > ultimo.fecha ? ultimo.acumulado : dia.get(f).acumulado);
+    const habilesEntre = (a, b) => (b < a ? 0 : acum(b) - acum(a) + (dia.get(a)?.habil ? 1 : 0));
+    const trabajo = tareas.filter((t) => t.tipo === 'tarea');
+    const total = d3.sum(trabajo, (t) => t.dias);
+    const alCierre = (x) => d3.sum(trabajo, (t) => (t.inicio > x ? 0 : Math.min(t.dias, habilesEntre(t.inicio, t.fin < x ? t.fin : x))));
+    const puntos = [{fecha: calendario[0].fecha, previsto_pct: 0}];
+    calendario.forEach((c, i) => {
+      if (c.dia === 'viernes' || i === calendario.length - 1) {
+        puntos.push({fecha: c.fecha, previsto_pct: total ? Math.round((1000 * alCierre(c.fecha)) / total) / 10 : 0});
+      }
+    });
+    return puntos;
+  }
+});
+
+dash.calc('proximas', {
+  title: 'Próximas dos semanas',
+  description: 'Tareas e hitos sin completar que empiezan o siguen en curso en los próximos 14 días, más los que tienen la fecha de fin vencida.',
+  inputs: ['tareas'],
+  fn: (tareas) => {
+    const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const tope = new Date(hoy + 'T00:00:00Z');
+    tope.setUTCDate(tope.getUTCDate() + 14);
+    const limite = tope.toISOString().slice(0, 10);
+    return tareas
+      .filter((t) => t.tipo !== 'resumen' && t.estado !== 'Completado' && t.estado !== 'Cumplido')
+      .filter((t) => (t.inicio <= limite && t.fin >= hoy) || t.fin < hoy)
+      .sort((a, b) => d3.ascending(a.inicio, b.inicio) || d3.ascending(a.edt, b.edt))
+      .map((t) => ({
+        edt: t.edt,
+        actividad: t.actividad,
+        desarrollo: t.desarrollo,
+        inicio: t.inicio,
+        fin: t.fin,
+        estado: t.estado,
+        reunion: t.reunion,
+        tipo: t.tipo,
+        vencida: t.fin < hoy
+      }));
+  }
+});
+
+dash.calc('resumen', {
+  title: 'Indicadores del proyecto',
+  description: 'Avance real y previsto, hitos, tareas, alertas, reuniones y dependencias, calculados a la fecha de hoy en Argentina.',
+  inputs: ['tareas', 'calendario', 'reuniones', 'dependencias'],
+  fn: (tareas, calendario, reuniones, dependencias) => {
+    const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    const dia = new Map(calendario.map((c) => [c.fecha, c]));
+    const ultimo = calendario[calendario.length - 1];
+    const acum = (f) => (!ultimo || f < calendario[0].fecha ? 0 : f > ultimo.fecha ? ultimo.acumulado : dia.get(f).acumulado);
+    const habilesEntre = (a, b) => (b < a ? 0 : acum(b) - acum(a) + (dia.get(a)?.habil ? 1 : 0));
+    const desdeManana = (f) => Math.max(0, habilesEntre(hoy, f) - (dia.get(hoy)?.habil ? 1 : 0));
+    const previsto = (t) => (t.inicio > hoy ? 0 : Math.min(t.dias, habilesEntre(t.inicio, t.fin < hoy ? t.fin : hoy)));
+    const trabajo = tareas.filter((t) => t.tipo === 'tarea');
+    const hitos = tareas.filter((t) => t.tipo === 'hito');
+    const total = d3.sum(trabajo, (t) => t.dias);
+    const hechos = d3.sum(trabajo.filter((t) => t.estado === 'Completado'), (t) => t.dias);
+    const plan = d3.sum(trabajo, previsto);
+    const inicio = d3.min(tareas, (t) => t.inicio);
+    const fin = d3.max(tareas, (t) => t.fin);
+    const cierre = hitos.find((h) => /^cierre/i.test(h.actividad || ''));
+    const vencida = (t) => t.fin < hoy && t.estado !== 'Completado';
+    const cuenta = (e) => trabajo.filter((t) => t.estado === e).length;
+    const prox = hitos.filter((h) => h.estado !== 'Cumplido').sort((a, b) => d3.ascending(a.fin, b.fin))[0];
+    const partes = prox ? String(prox.actividad || '').split('·').map((s) => s.trim()) : [];
+    const proxReunion = reuniones.filter((r) => r.fecha && r.fecha >= hoy)[0];
+    const proxDep = dependencias.filter((d) => d.limite && d.limite >= hoy)[0];
+    const real = total ? Math.round((100 * hechos) / total) : 0;
+    const previstoPct = total ? Math.round((100 * plan) / total) : 0;
+    return [{
+      hoy,
+      inicio,
+      fin,
+      fin_etapa1: cierre ? cierre.fin : null,
+      fase: hoy < inicio ? 'antes' : hoy > fin ? 'terminado' : 'en_curso',
+      dias_total: total,
+      dias_completados: hechos,
+      dias_previstos: plan,
+      real_pct: real,
+      plan_pct: previstoPct,
+      desvio_pp: real - previstoPct,
+      dias_restantes: desdeManana(fin),
+      tareas_total: trabajo.length,
+      completadas: cuenta('Completado'),
+      en_curso: cuenta('En curso'),
+      no_iniciadas: cuenta('No iniciado'),
+      demoradas: cuenta('Demorado'),
+      bloqueadas: cuenta('Bloqueado'),
+      vencidas: trabajo.filter(vencida).length,
+      alertas: trabajo.filter((t) => vencida(t) || t.estado === 'Demorado' || t.estado === 'Bloqueado').length,
+      hitos_total: hitos.length,
+      hitos_cumplidos: hitos.filter((h) => h.estado === 'Cumplido').length,
+      prox_hito: prox ? prox.actividad : null,
+      prox_hito_corto: prox ? (/^Hito\s+\d+/i.test(partes[0]) ? partes[1] || partes[0] : partes[0]) : null,
+      prox_hito_fecha: prox ? prox.fin : null,
+      prox_hito_dias: prox ? desdeManana(prox.fin) : null,
+      reuniones_total: reuniones.length,
+      reuniones_creadas: reuniones.filter((r) => r.estado === 'Creada').length,
+      reuniones_sin_hora: reuniones.filter((r) => !r.hora).length,
+      prox_reunion: proxReunion ? proxReunion.actividad : null,
+      prox_reunion_fecha: proxReunion ? proxReunion.fecha : null,
+      prox_reunion_con: proxReunion ? proxReunion.con : null,
+      deps_total: dependencias.length,
+      deps_vencidas: dependencias.filter((d) => d.vencida).length,
+      prox_dep_fecha: proxDep ? proxDep.limite : null,
+      prox_dep_resp: proxDep ? proxDep.responsable : null
+    }];
+  }
+});
+
+dash.calc('concentracion', {
+  title: 'Peso de cada desarrollo',
+  description: 'Cuántos desarrollos tiene el plan, cuál suma más días hábiles de trabajo y qué parte del total de los desarrollos representa.',
+  inputs: ['por_desarrollo'],
+  fn: (desarrollos) => {
+    const total = d3.sum(desarrollos, (d) => d.dias);
+    const lider = desarrollos.slice().sort((a, b) => d3.descending(a.dias, b.dias))[0];
+    if (!lider) return [];
+    return [{
+      cantidad: desarrollos.length,
+      lider: lider.desarrollo,
+      lider_corto: lider.corto,
+      lider_dias: lider.dias,
+      total_dias: total,
+      lider_pct: total ? Math.round((100 * lider.dias) / total) : 0
+    }];
+  }
+});
+
+dash.calc('receso', {
+  title: 'Receso del equipo',
+  description: 'Primer y último día marcados como receso en la hoja «Calendario», y cuántos días son.',
+  inputs: ['feriados'],
+  fn: (feriados) => {
+    const dias = feriados.filter((f) => /receso/i.test(f.tipo || '')).map((f) => f.fecha).sort();
+    return dias.length ? [{inicio: dias[0], fin: dias[dias.length - 1], dias: dias.length}] : [];
+  }
+});
+
+dash.calc('deps_resumen', {
+  title: 'Dependencias externas en números',
+  description: 'Total de dependencias, cuántas vencen antes del cierre de la etapa 1 y cuántas tienen impacto alto.',
+  inputs: ['dependencias', 'resumen'],
+  fn: (dependencias, resumen) => {
+    const cierre = resumen[0] ? resumen[0].fin_etapa1 : null;
+    return [{
+      total: dependencias.length,
+      antes_etapa1: dependencias.filter((d) => d.limite && cierre && d.limite <= cierre).length,
+      altas: dependencias.filter((d) => /alto/i.test(d.nivel || '')).length
+    }];
+  }
+});
+</script>
+<script>
+(() => {
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const fecha = (s) => (s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '—');
+  const corta = (s) => (s ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : '—');
+  const larga = (s) => (s ? `${DIAS[new Date(s + 'T00:00:00Z').getUTCDay()]} ${fecha(s)}` : '—');
+  const pct = (n) => (n == null ? '—' : `${String(n).replace('.', ',')}%`);
+  const pp = (n) => (n == null ? '—' : `${n > 0 ? '+' : ''}${n} pp`);
+  const aFecha = (s) => new Date(s + 'T00:00:00Z');
+  const diaSiguiente = (s) => {
+    const x = aFecha(s);
+    x.setUTCDate(x.getUTCDate() + 1);
+    return x;
+  };
+  const codificar = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const colorSerie = (i) => dash.colors[i % dash.colors.length];
+  document.querySelectorAll('.fa').forEach((el) => el.style.setProperty('--fa-primario', dash.colors[0]));
+  const COLOR_ESTADO = {
+    'Completado': 'var(--color-ok)',
+    'Cumplido': 'var(--color-ok)',
+    'En curso': dash.colors[0],
+    'No iniciado': 'var(--cds-chart-muted)',
+    'Pendiente': 'var(--cds-chart-muted)',
+    'Demorado': 'var(--color-warn)',
+    'Bloqueado': 'var(--color-bad)'
+  };
+  const claseEstado = (e) => (e === 'Completado' || e === 'Cumplido' || e === 'Creada' ? 'fa-chip--ok' : e === 'Demorado' || e === 'Falta la hora' ? 'fa-chip--warn' : e === 'Bloqueado' ? 'fa-chip--bad' : e === 'En curso' || e === 'Lista para crear' ? 'fa-chip--info' : '');
+
+  const nodo = (tag, clase, texto) => {
+    const n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto != null) n.textContent = texto;
+    return n;
+  };
+  const chip = (texto, clase) => nodo('span', `fa-chip ${clase || ''}`.trim(), texto);
+  const estadoDe = (ids) => {
+    const s = ids.map((id) => dash.data(id).status);
+    if (s.includes('error')) return 'error';
+    if (s.includes('loading')) return 'loading';
+    if (s.every((x) => x === 'ok')) return 'ok';
+    return 'espera';
+  };
+  const sinDatos = (el, estado, mensaje) => {
+    el.classList.toggle('dash-skeleton', estado === 'loading');
+    el.replaceChildren();
+    if (estado === 'error') el.appendChild(nodo('p', 'fa-error', mensaje || 'No se pudieron leer los datos del plan desde Google Sheets.'));
+    else if (estado === 'espera') el.textContent = '—';
+  };
+  const tooltip = (el) => {
+    const t = nodo('div', 'fa-tip');
+    t.hidden = true;
+    el.appendChild(t);
+    return {
+      mostrar(ev, lineas) {
+        t.replaceChildren(...lineas.filter(Boolean).map((l, i) => nodo(i ? 'div' : 'strong', null, l)));
+        t.hidden = false;
+        const [px, py] = d3.pointer(ev, el);
+        const w = t.offsetWidth;
+        t.style.left = `${Math.max(0, Math.min(el.clientWidth - w, px + 12))}px`;
+        t.style.top = `${py + 16}px`;
+      },
+      ocultar() {
+        t.hidden = true;
+      }
+    };
+  };
+  const ejeMeses = (svg, x, y1, y2, yTexto, ancho) => {
+    const [a, b] = x.domain();
+    const meses = d3.utcMonth.range(d3.utcMonth.ceil(a), b);
+    const g = svg.append('g');
+    g.selectAll('line').data(meses).join('line')
+      .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', y1).attr('y2', y2)
+      .style('stroke', 'var(--cds-chart-grid)');
+    g.selectAll('text').data(meses.filter((d) => x(d) + 44 < ancho)).join('text')
+      .attr('class', 'fa-svg-muted').attr('x', (d) => x(d) + 4).attr('y', yTexto)
+      .text((d, i) => `${MESES[d.getUTCMonth()]}${i === 0 || d.getUTCMonth() === 0 ? ` ${d.getUTCFullYear()}` : ''}`);
+  };
+  const recesoDe = () => {
+    const f = dash.data('feriados');
+    const dias = f.status === 'ok' ? f.data.filter((x) => /receso/i.test(x.tipo || '')).map((x) => x.fecha).sort() : [];
+    return dias.length ? [dias[0], dias[dias.length - 1]] : null;
+  };
+  const centrado = (texto, xc, ancho) => Math.max(texto.length * 3.3, Math.min(ancho - texto.length * 3.3, xc));
+
+  window.fa = {MESES, fecha, corta, larga, pct, aFecha, diaSiguiente, codificar, colorSerie, COLOR_ESTADO, claseEstado, nodo, chip, estadoDe, sinDatos, tooltip, ejeMeses, recesoDe, centrado};
+
+  const FORMATOS = {fecha, corta, larga, pct, texto: (v) => String(v)};
+  const leer = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  dash.draw('dato', (el) => {
+    const {source, field, where, row} = el.dataset;
+    const d = dash.data(source);
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    const filas = d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+    const fila = where == null ? filas[Number(row || 0)] : filas.find((r) => where.split('&').every((p) => {
+      const i = p.indexOf('=');
+      return i > 0 && String(r[leer(p.slice(0, i)).trim()] ?? '') === leer(p.slice(i + 1));
+    }));
+    const v = fila ? fila[field] : null;
+    const s = v == null || v === '' ? (d.status === 'error' ? 'sin datos' : '—') : (FORMATOS[el.dataset.fmt] || String)(v);
+    if (el.textContent !== s) el.textContent = s;
+  });
+
+  dash.draw('k-bullet', (el) => {
+    const d = dash.data('resumen');
+    const r = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    el.replaceChildren();
+    if (!r) return;
+    const lleno = nodo('div', 'fa-bullet-fill');
+    lleno.style.width = `${Math.min(100, r.real_pct)}%`;
+    lleno.style.background = colorSerie(0);
+    const marca = nodo('div', 'fa-bullet-mark');
+    marca.style.left = `${Math.min(100, r.plan_pct)}%`;
+    el.append(lleno, marca);
+  });
+
+  const texto = (nombre, fuente, valor, clase) =>
+    dash.draw(nombre, (el) => {
+      const d = dash.data(fuente);
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      const fila = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+      el.classList.remove('is-ok', 'is-warn', 'is-bad');
+      if (!fila) {
+        el.textContent = d.status === 'error' ? 'sin datos' : '—';
+        return;
+      }
+      el.textContent = valor(fila);
+      const c = clase && clase(fila);
+      if (c) el.classList.add(c);
+    });
+
+  texto('k-real', 'resumen', (r) => pct(r.real_pct));
+  texto('k-plan', 'resumen', (r) => pct(r.plan_pct));
+  texto('k-desvio', 'resumen', (r) => pp(r.desvio_pp), (r) => (r.desvio_pp < 0 ? 'is-bad' : r.desvio_pp > 0 ? 'is-ok' : null));
+  texto('k-hitos', 'resumen', (r) => String(r.hitos_cumplidos));
+  texto('k-hitos-total', 'resumen', (r) => String(r.hitos_total));
+  texto('k-prox-hito', 'resumen', (r) => r.prox_hito_corto || '—');
+  texto('k-prox-hito-fecha', 'resumen', (r) => fecha(r.prox_hito_fecha));
+  texto('k-prox-hito-dias', 'resumen', (r) => (r.prox_hito_dias == null ? '—' : String(r.prox_hito_dias)));
+  texto('k-completadas', 'resumen', (r) => String(r.completadas));
+  texto('k-tareas-total', 'resumen', (r) => String(r.tareas_total));
+  texto('k-en-curso', 'resumen', (r) => String(r.en_curso));
+  texto('k-no-iniciadas', 'resumen', (r) => String(r.no_iniciadas));
+  texto('k-alertas', 'resumen', (r) => String(r.alertas), (r) => (r.alertas > 0 ? 'is-bad' : 'is-ok'));
+  texto('k-vencidas', 'resumen', (r) => String(r.vencidas));
+  texto('k-demoradas', 'resumen', (r) => String(r.demoradas));
+  texto('k-bloqueadas', 'resumen', (r) => String(r.bloqueadas));
+  texto('k-reuniones-creadas', 'resumen', (r) => String(r.reuniones_creadas));
+  texto('k-reuniones-total', 'resumen', (r) => String(r.reuniones_total));
+  texto('k-sin-hora', 'resumen', (r) => String(r.reuniones_sin_hora));
+  texto('k-prox-reunion-fecha', 'resumen', (r) => fecha(r.prox_reunion_fecha));
+  texto('k-prox-reunion-con', 'resumen', (r) => r.prox_reunion_con || '—');
+  texto('k-deps', 'resumen', (r) => String(r.deps_total));
+  texto('k-deps-vencidas', 'resumen', (r) => String(r.deps_vencidas), (r) => (r.deps_vencidas > 0 ? 'is-bad' : null));
+  texto('k-prox-dep-fecha', 'resumen', (r) => fecha(r.prox_dep_fecha));
+  texto('k-prox-dep-resp', 'resumen', (r) => r.prox_dep_resp || '—');
+  texto('h-inicio', 'resumen', (r) => larga(r.inicio));
+  texto('h-fin-e1', 'resumen', (r) => fecha(r.fin_etapa1));
+  texto('h-fin', 'resumen', (r) => fecha(r.fin));
+  texto('h-restantes', 'resumen', (r) => String(r.dias_restantes));
+
+  dash.onData(() => {
+    const r = dash.data('resumen');
+    const fila = r.status === 'ok' && Array.isArray(r.data) ? r.data[0] : null;
+    document.querySelectorAll('[data-fase]').forEach((p) => {
+      p.hidden = fila ? p.getAttribute('data-fase') !== fila.fase : p.getAttribute('data-fase') !== 'en_curso';
+    });
+    document.querySelectorAll('[data-cuando]').forEach((p) => {
+      const regla = p.getAttribute('data-cuando');
+      const negada = regla.startsWith('!');
+      const campo = negada ? regla.slice(1) : regla;
+      const hay = fila ? fila[campo] != null && fila[campo] !== '' : !negada;
+      p.hidden = negada ? hay : !hay;
+    });
+    document.querySelectorAll('[data-espera]').forEach((caja) => {
+      const ids = caja.getAttribute('data-espera').split(/\s+/).filter(Boolean);
+      caja.classList.toggle('dash-skeleton', ids.some((id) => dash.data(id).status === 'loading'));
+    });
+  });
+
+  const gantt = (el, relato) => {
+    const estado = estadoDe(['por_desarrollo', 'hitos', 'resumen', 'feriados', 'dependencias']);
+    if (estado !== 'ok') return sinDatos(el, estado);
+    el.classList.remove('dash-skeleton');
+    const filas = dash.data('por_desarrollo').data;
+    const hitos = dash.data('hitos').data;
+    const deps = relato ? dash.data('dependencias').data.filter((d) => d.limite) : [];
+    const r = dash.data('resumen').data[0];
+    if (!filas.length || !r.inicio) return sinDatos(el, 'espera');
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth);
+    const arriba = 24;
+    const alto = 46;
+    const abajo = 36;
+    const extra = relato && deps.length ? alto : 0;
+    const H = arriba + filas.length * alto + extra + abajo;
+    const x = d3.scaleUtc([aFecha(r.inicio), diaSiguiente(r.fin)], [2, W - 2]);
+    const svg = d3.select(el).append('svg')
+      .attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img')
+      .attr('aria-label', `Cronograma de ${filas.length} desarrollos entre el ${fecha(r.inicio)} y el ${fecha(r.fin)}, con su avance real y sus hitos.`);
+    ejeMeses(svg, x, arriba - 8, H - abajo, arriba - 12, W);
+    const receso = recesoDe();
+    if (receso) {
+      const xa = x(aFecha(receso[0]));
+      const xb = x(diaSiguiente(receso[1]));
+      const g = svg.append('g').attr('class', 'fr fr-receso');
+      g.append('rect').attr('x', xa).attr('y', arriba - 8).attr('width', Math.max(1, xb - xa)).attr('height', H - abajo - arriba + 8)
+        .style('fill', 'var(--cds-chart-muted)').style('fill-opacity', 0.22);
+      g.append('text').attr('class', 'fa-svg-muted').attr('text-anchor', 'middle')
+        .attr('x', centrado('Receso', (xa + xb) / 2, W)).attr('y', H - abajo + 14).text('Receso');
+    }
+    if (r.fin_etapa1) {
+      const xc = x(diaSiguiente(r.fin_etapa1));
+      const g = svg.append('g').attr('class', 'fr fr-cierre');
+      g.append('line').attr('x1', xc).attr('x2', xc).attr('y1', arriba - 8).attr('y2', H - abajo)
+        .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+      g.append('text').attr('class', 'fa-svg-muted').attr('text-anchor', 'middle')
+        .attr('x', centrado('Cierre etapa 1', xc, W)).attr('y', H - abajo + 14).text('Cierre etapa 1');
+    }
+    if (r.fase === 'en_curso') {
+      const xh = (x(aFecha(r.hoy)) + x(diaSiguiente(r.hoy))) / 2;
+      const g = svg.append('g').attr('class', 'fr fr-hoy');
+      g.append('line').attr('x1', xh).attr('x2', xh).attr('y1', arriba - 8).attr('y2', H - abajo + 18)
+        .style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
+      g.append('text').attr('class', 'fa-svg-label').attr('text-anchor', 'middle')
+        .attr('x', centrado('Hoy', xh, W)).attr('y', H - abajo + 30).text('Hoy');
+    }
+    const tip = tooltip(el);
+    filas.forEach((f, i) => {
+      const y0 = arriba + i * alto;
+      const xa = x(aFecha(f.inicio));
+      const xb = x(diaSiguiente(f.fin));
+      const largo = Math.max(2, xb - xa);
+      const etapa1 = r.fin_etapa1 && f.fin <= r.fin_etapa1;
+      const color = colorSerie(etapa1 ? 0 : 1);
+      const g = svg.append('g').attr('class', `ff ff-${i} ${etapa1 ? 'ff-e1' : 'ff-par'}`);
+      const etiqueta = g.append('text').attr('class', 'fa-svg-label').attr('y', y0 + 13).text(f.corto);
+      etiqueta.append('tspan').attr('class', 'fa-svg-muted').text(`  ${corta(f.inicio)} al ${corta(f.fin)}`);
+      const ancho = etiqueta.node().getComputedTextLength();
+      etiqueta.attr('x', Math.max(2, Math.min(xa, W - 2 - ancho)));
+      g.append('rect').attr('x', xa).attr('y', y0 + 20).attr('width', largo).attr('height', 14).attr('rx', 4)
+        .style('fill', color).style('fill-opacity', 0.4);
+      g.append('rect').attr('x', xa).attr('y', y0 + 20).attr('width', (largo * f.real_pct) / 100).attr('height', 14).attr('rx', 4)
+        .style('fill', color);
+      const propios = hitos.filter((h) => h.desarrollo === f.desarrollo);
+      propios.forEach((h) => {
+        svg.append('path').attr('class', 'fr fr-hito')
+          .attr('d', d3.symbol(d3.symbolDiamond, 90)())
+          .attr('transform', `translate(${Math.min(W - 6, x(diaSiguiente(h.fecha)))},${y0 + 27})`)
+          .style('fill', h.estado === 'Cumplido' ? 'var(--color-ok)' : h.vencido ? 'var(--color-bad)' : 'var(--color-fg)')
+          .style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+      });
+      g.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', alto).style('fill', 'transparent')
+        .on('pointermove', (ev) => tip.mostrar(ev, [
+          f.desarrollo,
+          `Plan: ${fecha(f.inicio)} al ${fecha(f.fin)}`,
+          `Avance real ${pct(f.real_pct)} · previsto a hoy ${pct(f.plan_pct)}`,
+          `Tareas completadas: ${f.tareas_completadas} de ${f.tareas}`,
+          ...propios.map((h) => `${h.codigo} ${h.corto}: ${fecha(h.fecha)} (${h.estado}${h.vencido ? ', vencido' : ''})`)
+        ]))
+        .on('pointerleave', () => tip.ocultar());
+    });
+    if (extra) {
+      const y0 = arriba + filas.length * alto;
+      const g = svg.append('g').attr('class', 'fr fr-dep');
+      g.append('text').attr('class', 'fa-svg-label').attr('x', 2).attr('y', y0 + 13).text('Dependencias externas');
+      g.append('line').attr('x1', 2).attr('x2', W - 2).attr('y1', y0 + 27).attr('y2', y0 + 27).style('stroke', 'var(--cds-chart-grid)');
+      g.selectAll('circle').data(deps).join('circle')
+        .attr('cx', (d) => Math.max(6, Math.min(W - 6, (x(aFecha(d.limite)) + x(diaSiguiente(d.limite))) / 2)))
+        .attr('cy', y0 + 27).attr('r', 6)
+        .style('fill', (d) => (/alto/i.test(d.nivel || '') ? 'var(--color-bad)' : /medio/i.test(d.nivel || '') ? 'var(--color-warn)' : 'var(--cds-chart-muted)'))
+        .style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+        .on('pointermove', (ev, d) => tip.mostrar(ev, [`${d.responsable} · ${fecha(d.limite)}`, d.dependencia, d.nivel ? `Impacto ${d.nivel.toLowerCase()}` : null]))
+        .on('pointerleave', () => tip.ocultar());
+    }
+  };
+  dash.draw('cronograma', (el) => gantt(el, false));
+  dash.draw('relato', (el) => gantt(el, true));
+
+  dash.draw('avance-desarrollos', (el) => {
+    const estado = estadoDe(['por_desarrollo']);
+    if (estado !== 'ok') return sinDatos(el, estado);
+    el.classList.remove('dash-skeleton');
+    const filas = dash.data('por_desarrollo').data;
+    el.replaceChildren(...filas.map((f, i) => {
+      const fila = nodo('div', 'fa-prog');
+      const cabeza = nodo('div', 'fa-prog-head');
+      cabeza.appendChild(nodo('span', 'fa-prog-name', f.desarrollo));
+      const valores = nodo('span', 'fa-prog-vals');
+      const real = nodo('b', null, pct(f.real_pct));
+      real.setAttribute('data-source', 'por_desarrollo');
+      real.setAttribute('data-field', 'real_pct');
+      real.setAttribute('data-where', `desarrollo=${codificar(f.desarrollo)}`);
+      const plan = nodo('span', null, pct(f.plan_pct));
+      plan.setAttribute('data-source', 'por_desarrollo');
+      plan.setAttribute('data-field', 'plan_pct');
+      plan.setAttribute('data-where', `desarrollo=${codificar(f.desarrollo)}`);
+      valores.append(real, ' real · ', plan, ' previsto');
+      cabeza.appendChild(valores);
+      const pista = nodo('div', 'fa-prog-track');
+      pista.setAttribute('aria-hidden', 'true');
+      const lleno = nodo('div', 'fa-prog-fill');
+      lleno.style.width = `${f.real_pct}%`;
+      lleno.style.background = colorSerie(0);
+      const marca = nodo('div', 'fa-prog-mark');
+      marca.style.left = `${f.plan_pct}%`;
+      pista.append(lleno, marca);
+      fila.append(cabeza, pista);
+      return fila;
+    }));
+  });
+
+  dash.draw('estados', (el) => {
+    const estado = estadoDe(['estados']);
+    if (estado !== 'ok') return sinDatos(el, estado);
+    el.classList.remove('dash-skeleton');
+    const filas = dash.data('estados').data;
+    const total = d3.sum(filas, (f) => f.tareas);
+    const barra = nodo('div', 'fa-stack');
+    barra.setAttribute('role', 'img');
+    barra.setAttribute('aria-label', filas.map((f) => `${f.estado}: ${f.tareas}`).join(', '));
+    filas.filter((f) => f.tareas > 0).forEach((f, i) => {
+      const s = nodo('div', 'fa-stack-seg');
+      s.style.width = `${(100 * f.tareas) / total}%`;
+      s.style.background = COLOR_ESTADO[f.estado] || colorSerie(i + 2);
+      barra.appendChild(s);
+    });
+    const leyenda = nodo('ul', 'fa-legend');
+    filas.forEach((f, i) => {
+      const li = nodo('li');
+      const muestra = nodo('span', 'fa-sw');
+      muestra.style.background = COLOR_ESTADO[f.estado] || colorSerie(i + 2);
+      const n = nodo('b', null, String(f.tareas));
+      n.setAttribute('data-source', 'estados');
+      n.setAttribute('data-field', 'tareas');
+      n.setAttribute('data-where', `estado=${codificar(f.estado)}`);
+      li.append(muestra, nodo('span', null, f.estado), n);
+      leyenda.appendChild(li);
+    });
+    el.replaceChildren(barra, leyenda);
+  });
+
+  dash.draw('curva', (el) => {
+    const estado = estadoDe(['curva', 'resumen']);
+    if (estado !== 'ok') return sinDatos(el, estado);
+    el.classList.remove('dash-skeleton');
+    const puntos = dash.data('curva').data;
+    const r = dash.data('resumen').data[0];
+    if (puntos.length < 2) return sinDatos(el, 'espera');
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth);
+    const H = 250;
+    const m = {arriba: 22, derecha: 10, abajo: 30, izquierda: 42};
+    const x = d3.scaleUtc([aFecha(puntos[0].fecha), aFecha(puntos[puntos.length - 1].fecha)], [m.izquierda, W - m.derecha]);
+    const y = d3.scaleLinear([0, 100], [H - m.abajo, m.arriba]);
+    const svg = d3.select(el).append('svg')
+      .attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img')
+      .attr('aria-label', `Curva de avance planificada del ${fecha(puntos[0].fecha)} al ${fecha(puntos[puntos.length - 1].fecha)}. Avance real a hoy: ${pct(r.real_pct)}.`);
+    const receso = recesoDe();
+    if (receso) {
+      const xa = x(aFecha(receso[0]));
+      const xb = x(diaSiguiente(receso[1]));
+      svg.append('rect').attr('x', xa).attr('y', m.arriba).attr('width', Math.max(1, xb - xa)).attr('height', H - m.abajo - m.arriba)
+        .style('fill', 'var(--cds-chart-muted)').style('fill-opacity', 0.18);
+    }
+    const ticks = [0, 25, 50, 75, 100];
+    svg.append('g').selectAll('line').data(ticks).join('line')
+      .attr('x1', m.izquierda).attr('x2', W - m.derecha).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+      .style('stroke', (d) => (d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)'));
+    svg.append('g').selectAll('text').data(ticks).join('text')
+      .attr('class', 'fa-svg-muted').attr('text-anchor', 'end').attr('x', m.izquierda - 6).attr('y', (d) => y(d) + 4)
+      .text((d) => `${d}%`);
+    ejeMeses(svg, x, H - m.abajo, H - m.abajo + 4, H - m.abajo + 18, W);
+    const linea = d3.line().x((d) => x(aFecha(d.fecha))).y((d) => y(d.previsto_pct));
+    svg.append('path').datum(puntos).attr('d', linea)
+      .style('fill', 'none').style('stroke', colorSerie(0)).style('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(puntos).join('circle')
+      .attr('cx', (d) => x(aFecha(d.fecha))).attr('cy', (d) => y(d.previsto_pct)).attr('r', 2.5)
+      .style('fill', colorSerie(0));
+    if (r.fase !== 'antes') {
+      const hoy = r.fase === 'terminado' ? puntos[puntos.length - 1].fecha : r.hoy;
+      const xh = x(aFecha(hoy));
+      svg.append('line').attr('x1', xh).attr('x2', xh).attr('y1', m.arriba).attr('y2', H - m.abajo)
+        .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+      svg.append('circle').attr('cx', xh).attr('cy', y(r.real_pct)).attr('r', 5.5)
+        .style('fill', colorSerie(1)).style('stroke', 'var(--color-bg)').style('stroke-width', 2);
+      const rotulo = `Real ${pct(r.real_pct)}`;
+      svg.append('text').attr('class', 'fa-svg-label')
+        .attr('text-anchor', xh > W - 90 ? 'end' : 'start')
+        .attr('x', xh > W - 90 ? xh - 9 : xh + 9).attr('y', y(r.real_pct) - 8).text(rotulo);
+    }
+    const tip = tooltip(el);
+    const guia = svg.append('circle').attr('r', 5).style('fill', 'none').style('stroke', colorSerie(0)).style('stroke-width', 2).style('opacity', 0);
+    svg.append('rect').attr('x', m.izquierda).attr('y', m.arriba).attr('width', W - m.izquierda - m.derecha).attr('height', H - m.arriba - m.abajo)
+      .style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev, svg.node());
+        const t = x.invert(px);
+        const cerca = d3.least(puntos, (p) => Math.abs(aFecha(p.fecha) - t));
+        guia.attr('cx', x(aFecha(cerca.fecha))).attr('cy', y(cerca.previsto_pct)).style('opacity', 1);
+        tip.mostrar(ev, [`Al ${fecha(cerca.fecha)}`, `Previsto acumulado: ${pct(cerca.previsto_pct)}`]);
+      })
+      .on('pointerleave', () => {
+        guia.style('opacity', 0);
+        tip.ocultar();
+      });
+  });
+
+  const celda = (contenido, clase) => {
+    const td = nodo('td', clase);
+    if (contenido instanceof Node) td.appendChild(contenido);
+    else td.textContent = contenido == null || contenido === '' ? '—' : contenido;
+    return td;
+  };
+  const mensaje = (nombre, fuente, vacio, filtro) =>
+    dash.draw(nombre, (el) => {
+      const d = dash.data(fuente);
+      if (d.status === 'error') el.textContent = 'No se pudieron leer los datos del plan desde Google Sheets.';
+      else if (d.status === 'ok' && Array.isArray(d.data) && !(filtro ? filtro(d.data) : d.data).length) el.textContent = vacio;
+      else el.textContent = '';
+    });
+
+  dash.draw('tabla-proximas', (tb) => {
+    const d = dash.data('proximas');
+    if (d.status !== 'ok') return tb.replaceChildren();
+    tb.replaceChildren(...d.data.map((t) => {
+      const tr = nodo('tr');
+      tr.setAttribute('data-key', t.edt);
+      const estado = nodo('span', 'fa-chips');
+      estado.appendChild(chip(t.estado, claseEstado(t.estado)));
+      if (t.vencida) estado.appendChild(chip('Vencida', 'fa-chip--bad'));
+      tr.append(celda(t.actividad), celda(t.desarrollo), celda(fecha(t.inicio), 'fa-nowrap'), celda(fecha(t.fin), 'fa-nowrap'), celda(estado));
+      return tr;
+    }));
+  });
+  mensaje('msg-proximas', 'proximas', 'No hay tareas pendientes para las próximas dos semanas.');
+
+  const proximasReuniones = (filas) => {
+    const r = dash.data('resumen');
+    const hoy = r.status === 'ok' && r.data[0] ? r.data[0].hoy : '';
+    return filas.filter((m) => m.fecha && m.fecha >= hoy).slice(0, 8);
+  };
+  dash.draw('tabla-reuniones', (tb) => {
+    const d = dash.data('reuniones');
+    if (d.status !== 'ok') return tb.replaceChildren();
+    tb.replaceChildren(...proximasReuniones(d.data).map((m) => {
+      const tr = nodo('tr');
+      tr.setAttribute('data-key', m.edt);
+      const cuando = nodo('span', null, fecha(m.fecha));
+      if (!m.confirmada) cuando.appendChild(nodo('span', 'fa-muted', ' sugerida'));
+      tr.append(celda(cuando, 'fa-nowrap'), celda(m.hora, 'fa-nowrap'), celda(m.actividad), celda(m.con), celda(chip(m.estado || '—', claseEstado(m.estado))));
+      return tr;
+    }));
+  });
+  mensaje('msg-reuniones', 'reuniones', 'No quedan reuniones por delante en la hoja de reuniones.', proximasReuniones);
+
+  dash.draw('tabla-dependencias', (tb) => {
+    const d = dash.data('dependencias');
+    if (d.status !== 'ok') return tb.replaceChildren();
+    tb.replaceChildren(...d.data.map((x) => {
+      const tr = nodo('tr');
+      tr.setAttribute('data-key', String(x.n));
+      const limite = nodo('span', 'fa-chips');
+      limite.appendChild(nodo('span', null, fecha(x.limite)));
+      if (x.vencida) limite.appendChild(chip('Vencida', 'fa-chip--bad'));
+      const nivel = x.nivel ? chip(x.nivel, /alto/i.test(x.nivel) ? 'fa-chip--bad' : /medio/i.test(x.nivel) ? 'fa-chip--warn' : '') : '—';
+      tr.append(celda(limite, 'fa-nowrap'), celda(x.desarrollo), celda(x.dependencia), celda(x.responsable), celda(nivel), celda(x.accion));
+      return tr;
+    }));
+  });
+  mensaje('msg-dependencias', 'dependencias', 'La hoja de dependencias no tiene filas cargadas.');
+
+  const pestanas = [...document.querySelectorAll('.fa-seg [role=tab]')];
+  const abrir = (id, enlace) => {
+    if (!document.getElementById(id)) return;
+    pestanas.forEach((b) => b.setAttribute('aria-selected', String(b.getAttribute('aria-controls') === id)));
+    document.querySelectorAll('.fa-vista').forEach((s) => { s.hidden = s.id !== id; });
+    if (enlace) dash.setLink(id);
+    if (window.faDibujar) window.faDibujar();
+  };
+  pestanas.forEach((b) => b.addEventListener('click', () => abrir(b.getAttribute('aria-controls'), true)));
+  const pedida = decodeURIComponent((location.hash || '').slice(1));
+  if (pedida && document.getElementById(pedida) && document.getElementById(pedida).classList.contains('fa-vista')) abrir(pedida, false);
+  addEventListener('hashchange', () => { const h = decodeURIComponent((location.hash || '').slice(1)); if (h && document.getElementById(h) && document.getElementById(h).classList.contains('fa-vista')) abrir(h, false); });
+  addEventListener('beforeprint', () => { document.querySelectorAll('.fa-vista').forEach((s) => { s.hidden = false; }); if (window.faDibujar) window.faDibujar(); });
+  addEventListener('afterprint', () => {
+    const elegida = pestanas.find((b) => b.getAttribute('aria-selected') === 'true');
+    abrir(elegida ? elegida.getAttribute('aria-controls') : 'panel', false);
+  });
+})();
+</script>
+<script>
+(() => {
+  const {fecha, corta, pct, aFecha, diaSiguiente, codificar, colorSerie, nodo, estadoDe, sinDatos, tooltip, ejeMeses} = window.fa;
+
+  dash.draw('dias-desarrollo', (el) => {
+    const estado = estadoDe(['por_desarrollo', 'concentracion']);
+    if (estado !== 'ok') return sinDatos(el, estado);
+    el.classList.remove('dash-skeleton');
+    const filas = dash.data('por_desarrollo').data.slice().sort((a, b) => d3.descending(a.dias, b.dias));
+    const lider = (dash.data('concentracion').data[0] || {}).lider;
+    const maximo = d3.max(filas, (f) => f.dias) || 1;
+    el.replaceChildren(...filas.map((f) => {
+      const fila = nodo('div', 'fa-prog');
+      const cabeza = nodo('div', 'fa-prog-head');
+      cabeza.appendChild(nodo('span', null, f.desarrollo));
+      const valor = nodo('span', 'fa-prog-vals');
+      const n = nodo('b', null, String(f.dias));
+      n.setAttribute('data-source', 'por_desarrollo');
+      n.setAttribute('data-field', 'dias');
+      n.setAttribute('data-where', `desarrollo=${codificar(f.desarrollo)}`);
+      valor.append(n, ' días hábiles');
+      cabeza.appendChild(valor);
+      const pista = nodo('div', 'fa-prog-track');
+      pista.setAttribute('aria-hidden', 'true');
+      const lleno = nodo('div', 'fa-prog-fill');
+      lleno.style.width = `${(100 * f.dias) / maximo}%`;
+      lleno.style.background = f.desarrollo === lider ? colorSerie(0) : 'var(--cds-chart-muted)';
+      pista.appendChild(lleno);
+      fila.append(cabeza, pista);
+      return fila;
+    }));
+  });
+
+  const lineaDeTiempo = (el, {filas, rotulo, detalle, color, tip: textoTip, aria}) => {
+    const r = dash.data('resumen').data[0];
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth);
+    const arriba = 24;
+    const alto = 36;
+    const abajo = 30;
+    const H = arriba + filas.length * alto + abajo;
+    const x = d3.scaleUtc([aFecha(r.inicio), diaSiguiente(r.fin)], [6, W - 6]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img').attr('aria-label', aria);
+    ejeMeses(svg, x, arriba - 8, H - abajo, arriba - 12, W);
+    const centro = (s) => (x(aFecha(s)) + x(diaSiguiente(s))) / 2;
+    const referencia = (s, texto, y) => {
+      const xc = x(diaSiguiente(s));
+      svg.append('line').attr('x1', xc).attr('x2', xc).attr('y1', arriba - 8).attr('y2', H - abajo)
+        .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+      svg.append('text').attr('class', 'fa-svg-muted').attr('text-anchor', xc > W - 90 ? 'end' : 'middle')
+        .attr('x', xc > W - 90 ? xc : Math.max(40, xc)).attr('y', y).text(texto);
+    };
+    if (r.fin_etapa1) referencia(r.fin_etapa1, 'Cierre etapa 1', H - abajo + 14);
+    if (r.fase === 'en_curso') {
+      const xh = centro(r.hoy);
+      svg.append('line').attr('x1', xh).attr('x2', xh).attr('y1', arriba - 8).attr('y2', H - abajo + 4)
+        .style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
+      svg.append('text').attr('class', 'fa-svg-label').attr('text-anchor', 'middle').attr('x', Math.max(14, Math.min(W - 14, xh))).attr('y', H - abajo + 26).text('Hoy');
+    }
+    const tip = tooltip(el);
+    filas.forEach((f, i) => {
+      const y0 = arriba + i * alto;
+      const xc = Math.max(8, Math.min(W - 8, centro(f.fecha)));
+      const g = svg.append('g');
+      g.append('line').attr('x1', 6).attr('x2', xc).attr('y1', y0 + 24).attr('y2', y0 + 24)
+        .style('stroke', 'var(--cds-chart-grid)').style('stroke-width', 2);
+      const t = g.append('text').attr('class', 'fa-svg-label').attr('y', y0 + 12).text(rotulo(f));
+      t.append('tspan').attr('class', 'fa-svg-muted').text(`  ${detalle(f)}`);
+      const ancho = t.node().getComputedTextLength();
+      t.attr('x', Math.max(6, Math.min(xc - ancho / 2, W - 6 - ancho)));
+      g.append('path').attr('d', d3.symbol(f.forma || d3.symbolCircle, 80)()).attr('transform', `translate(${xc},${y0 + 24})`)
+        .style('fill', color(f)).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+      g.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', alto).style('fill', 'transparent')
+        .on('pointermove', (ev) => tip.mostrar(ev, textoTip(f)))
+        .on('pointerleave', () => tip.ocultar());
+    });
+  };
+
+  dash.draw('hitos-linea', (el) => {
+    const estado = estadoDe(['hitos', 'resumen']);
+    if (estado !== 'ok') return sinDatos(el, estado);
+    el.classList.remove('dash-skeleton');
+    const filas = dash.data('hitos').data.map((h) => ({...h, forma: d3.symbolDiamond}));
+    if (!filas.length) return sinDatos(el, 'espera');
+    lineaDeTiempo(el, {
+      filas,
+      rotulo: (h) => h.codigo,
+      detalle: (h) => `${h.corto} · ${corta(h.fecha)}`,
+      color: (h) => (h.estado === 'Cumplido' ? 'var(--color-ok)' : h.vencido ? 'var(--color-bad)' : colorSerie(0)),
+      tip: (h) => [h.nombre, `Fecha: ${fecha(h.fecha)}`, `Estado: ${h.estado}${h.vencido ? ', vencido' : ''}`],
+      aria: `Línea de tiempo de los ${filas.length} hitos del plan, del ${fecha(filas[0].fecha)} al ${fecha(filas[filas.length - 1].fecha)}.`
+    });
+  });
+
+  dash.draw('deps-linea', (el) => {
+    const estado = estadoDe(['dependencias', 'resumen']);
+    if (estado !== 'ok') return sinDatos(el, estado);
+    el.classList.remove('dash-skeleton');
+    const filas = dash.data('dependencias').data.filter((d) => d.limite);
+    if (!filas.length) return sinDatos(el, 'espera');
+    lineaDeTiempo(el, {
+      filas: filas.map((d) => ({...d, fecha: d.limite})),
+      rotulo: (d) => d.responsable,
+      detalle: (d) => `${d.desarrollo} · ${corta(d.limite)}`,
+      color: (d) => (/alto/i.test(d.nivel || '') ? 'var(--color-bad)' : /medio/i.test(d.nivel || '') ? 'var(--color-warn)' : 'var(--cds-chart-muted)'),
+      tip: (d) => [`${d.responsable} · ${fecha(d.limite)}`, d.dependencia, d.nivel ? `Impacto ${d.nivel.toLowerCase()}` : null, d.vencida ? 'Fecha límite vencida' : null],
+      aria: `Fechas límite de ${filas.length} dependencias externas, coloreadas por impacto.`
+    });
+  });
+
+  const graf = document.querySelector('.fa-relato-graf');
+  const pasos = [...document.querySelectorAll('.fa-paso')];
+  if (graf && pasos.length && 'IntersectionObserver' in window) {
+    const marcar = (paso) => {
+      pasos.forEach((p) => p.classList.toggle('is-activo', p === paso));
+      [...graf.classList].filter((c) => /^paso-\d+$/.test(c)).forEach((c) => graf.classList.remove(c));
+      graf.classList.add(`paso-${paso.getAttribute('data-paso') || '1'}`);
+    };
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => { if (e.isIntersecting) marcar(e.target); });
+    }, {root: document, rootMargin: '-35% 0px -45% 0px', threshold: 0});
+    pasos.forEach((p) => io.observe(p));
+  }
+})();
+</script>
+<script>
+(() => {
+  // Los datos se leen en vivo del Google Sheets a través del Apps Script del proyecto.
+  const URL_DATOS = 'https://script.google.com/macros/s/AKfycbyGRWTp4cyHbzwlJjfxlKe-MeTYRH_3pbg80lXQH3Fdueo59Zup5AXL2ebjBz3FCE0Drg/exec?formato=json';
+  window.faDibujar();
+  fetch(URL_DATOS, {cache: 'no-store'})
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((d) => {
+      if (!d || typeof d.csv !== 'string') throw new Error('Respuesta sin datos');
+      window.DATOS_FECHA = d.fecha;
+      window.DATOS_CSV = d.csv;
+      window.faIniciar();
+    })
+    .catch((e) => {
+      console.error(e);
+      window.faFallar('No se pudieron leer los datos del plan desde Google Sheets. Probá recargar la página en unos minutos.');
+    });
+})();
+</script>
+</body>
+</html>
