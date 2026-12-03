@@ -290,7 +290,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
       <summary>Cómo se calcula cada indicador</summary>
       <dl>
         <dt>Avance real</dt>
-        <dd>Días hábiles de las tareas en estado Completado sobre el total de días hábiles de las tareas del plan. Una tarea en curso no suma hasta que se marca como completada.</dd>
+        <dd>Días hábiles hechos sobre el total de días hábiles de las tareas del plan. Una tarea Completado suma todos sus días. Una tarea sin completar suma sus días multiplicados por el % de avance cargado en el plan.</dd>
         <dt>Previsto a la fecha</dt>
         <dd>Días hábiles que el plan asigna desde el inicio de cada tarea hasta hoy inclusive, con feriados, días no laborables y receso descontados según la hoja Calendario.</dd>
         <dt>Desvío</dt>
@@ -581,6 +581,16 @@ dash.calc('tareas', {
         dependencia: d.t_dependencia,
         estado: String(d.t_estado || 'No iniciado').trim(),
         reunion: d.t_reunion,
+        avance: (() => {
+          // % de avance cargado en el plan: acepta 50%, 50,5%, 0,5 o 50.
+          const v = String(d.t_avance ?? '').trim();
+          if (!v) return 0;
+          const sinPct = v.replace('%', '').trim();
+          const n = Number(sinPct.includes(',') ? sinPct.replace(/\./g, '').replace(',', '.') : sinPct);
+          if (isNaN(n)) return 0;
+          const f = v.includes('%') || n > 1 ? n / 100 : n;
+          return Math.max(0, Math.min(1, f));
+        })(),
         tipo: esResumen ? 'resumen' : dias === 0 ? 'hito' : 'tarea',
         nivel: edt.split('.').length - 5
       };
@@ -697,7 +707,7 @@ dash.calc('dependencias', {
 
 dash.calc('por_desarrollo', {
   title: 'Avance por desarrollo',
-  description: 'Para cada desarrollo: fechas planificadas, avance real (días de tareas completadas sobre el total) y avance previsto a hoy, con feriados y receso descontados.',
+  description: 'Para cada desarrollo: fechas planificadas, avance real (días de tareas completadas más la parte hecha de las tareas en curso, sobre el total) y avance previsto a hoy, con feriados y receso descontados.',
   inputs: ['tareas', 'calendario'],
   fn: (tareas, calendario) => {
     const hoy = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
@@ -721,7 +731,7 @@ dash.calc('por_desarrollo', {
     return nombres.map((nombre, orden) => {
       const propias = tareas.filter((t) => t.desarrollo === nombre && t.tipo === 'tarea');
       const total = d3.sum(propias, (t) => t.dias);
-      const hechos = d3.sum(propias.filter((t) => t.estado === 'Completado'), (t) => t.dias);
+      const hechos = Math.round(10 * d3.sum(propias, (t) => (t.estado === 'Completado' ? t.dias : t.dias * t.avance))) / 10;
       const hito = tareas.filter((t) => t.desarrollo === nombre && t.tipo === 'hito').sort((a, b) => d3.descending(a.fin, b.fin))[0];
       return {
         desarrollo: nombre,
@@ -851,7 +861,7 @@ dash.calc('resumen', {
     const trabajo = tareas.filter((t) => t.tipo === 'tarea');
     const hitos = tareas.filter((t) => t.tipo === 'hito');
     const total = d3.sum(trabajo, (t) => t.dias);
-    const hechos = d3.sum(trabajo.filter((t) => t.estado === 'Completado'), (t) => t.dias);
+    const hechos = Math.round(10 * d3.sum(trabajo, (t) => (t.estado === 'Completado' ? t.dias : t.dias * t.avance))) / 10;
     const plan = d3.sum(trabajo, previsto);
     const inicio = d3.min(tareas, (t) => t.inicio);
     const fin = d3.max(tareas, (t) => t.fin);
